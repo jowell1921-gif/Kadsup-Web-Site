@@ -12,6 +12,8 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { negocio } from '@/config/negocio';
 import { rutaPresupuesto, rutaServicio, serviciosRelacionados } from '@/content/servicios';
 import { mensajeServicio } from '@/lib/whatsapp';
+import { Resenas } from '@/components/sections/Resenas';
+import { resenasDeServicio } from '@/content/resenas';
 import type { Foto, Servicio } from '@/types/servicio';
 
 /** Migas de pan del servicio: visibles y, con los mismos pasos, como datos estructurados. */
@@ -111,9 +113,11 @@ export function PreguntasServicio({ servicio, titulo = 'Dudas frecuentes' }: { s
   );
 }
 
-/** Banda final con la llamada a pedir presupuesto. */
+/** Banda final con la llamada a pedir presupuesto, precedida de las reseñas de ese servicio (si las hay). */
 export function CtaServicio({ servicio }: { servicio: Servicio }) {
   return (
+    <>
+    <Resenas lista={resenasDeServicio(servicio.slug)} titulo={`Opiniones sobre ${servicio.nombre.toLowerCase()}`} maximo={3} />
     <section aria-labelledby="cta-servicio" className="py-20">
       <Contenedor>
         <div data-revelar className="azulejo azulejo-vivo rounded-[22px] p-3.5">
@@ -129,6 +133,7 @@ export function CtaServicio({ servicio }: { servicio: Servicio }) {
         </div>
       </Contenedor>
     </section>
+    </>
   );
 }
 

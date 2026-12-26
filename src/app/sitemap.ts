@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/aviso-legal',
     '/politica-privacidad',
     '/politica-cookies',
+    '/condiciones-garantia',
   ];
   return rutas.map((ruta) => ({ url: urlAbsoluta(ruta) }));
 }

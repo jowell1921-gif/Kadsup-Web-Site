@@ -467,3 +467,11 @@
 #contenido :is(input, textarea, select, [contenteditable='true']) {
   caret-color: auto;
 }
+
+/* Carrusel de reseñas en móvil: sin barra de desplazamiento; la tarjeta siguiente asoma para indicar que se desliza */
+.carrusel {
+  scrollbar-width: none;
+}
+.carrusel::-webkit-scrollbar {
+  display: none;
+}

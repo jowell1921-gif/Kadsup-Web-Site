@@ -43,6 +43,7 @@ export function Footer() {
             <li><Link href="/aviso-legal" className="hover:text-white hover:underline">Aviso legal</Link></li>
             <li><Link href="/politica-privacidad" className="hover:text-white hover:underline">Política de privacidad</Link></li>
             <li><Link href="/politica-cookies" className="hover:text-white hover:underline">Política de cookies</Link></li>
+            <li><Link href="/condiciones-garantia" className="hover:text-white hover:underline">Condiciones de garantía</Link></li>
             <li><BotonPreferenciasCookies className="hover:text-white hover:underline" /></li>
           </ul>
         </div>

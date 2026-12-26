@@ -22,6 +22,16 @@ export const negocio = {
     // El enlace definitivo del perfil debe verificarse antes de publicar
     url: null as string | null,
   },
+  // Perfil de Empresa en Google (Google Maps). Es donde las reseñas ayudan al posicionamiento local.
+  // Mientras valgan null, la sección de reseñas no muestra los botones que llevan a Google.
+  google: {
+    /** Enlace público al perfil (botón "Ver todas en Google"). */
+    perfil: null as string | null,
+    /** Enlace directo para escribir una reseña, el que facilita Google en el perfil ("Pedir reseñas"). */
+    escribirResena: null as string | null,
+    /** Valoración media y número de reseñas tal como aparecen en el perfil. Actualizar a mano. */
+    valoracion: null as { media: number; total: number } | null,
+  },
   // Datos legales del titular (aviso legal, privacidad y cookies). Mientras valgan PENDIENTE,
   // las páginas legales los muestran resaltados como pendientes.
   legal: {

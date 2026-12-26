@@ -1,6 +1,6 @@
 /**
  * Preguntas frecuentes. Las respuestas respetan las condiciones reales de cada servicio.
- * La de garantía queda pendiente de que el cliente confirme sus condiciones.
+ * La de garantía remite a /condiciones-garantia (plazos pendientes de confirmar por el cliente).
  */
 import { negocio } from '@/config/negocio';
 
@@ -40,7 +40,7 @@ export const preguntasFrecuentes: Pregunta[] = [
   },
   {
     pregunta: '¿Ofrecéis garantía?',
-    respuesta: 'Sí, los trabajos tienen garantía según sus condiciones aplicables. Te las explicamos junto al presupuesto.',
+    respuesta: 'Sí. Los trabajos tienen garantía de mano de obra: si aparece un defecto por la instalación, lo revisamos y lo corregimos sin coste. Puedes consultar qué cubre y cuánto dura en las condiciones de garantía, enlazadas al pie de la web.',
   },
   {
     pregunta: '¿Cómo puedo enviar fotografías del trabajo?',

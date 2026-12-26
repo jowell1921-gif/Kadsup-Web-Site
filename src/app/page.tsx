@@ -5,6 +5,7 @@ import { PlanoTecnico } from '@/components/sections/PlanoTecnico';
 import { ServiciosComplementarios } from '@/components/sections/ServiciosComplementarios';
 import { ComoFunciona, PorQue } from '@/components/sections/PorQueYComoFunciona';
 import { FAQ } from '@/components/sections/FAQ';
+import { Resenas } from '@/components/sections/Resenas';
 import { TableroHerramientas } from '@/components/sections/TableroHerramientas';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { preguntasFrecuentes } from '@/content/faq';
@@ -32,6 +33,8 @@ export default function Inicio() {
       <TableroHerramientas />
       <PorQue />
       <ComoFunciona />
+      {/* Solo aparece cuando haya reseñas reales en src/content/resenas.ts */}
+      <Resenas />
       <FAQ />
     </>
   );

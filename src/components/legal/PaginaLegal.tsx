@@ -11,6 +11,7 @@ const legales = [
   { href: '/aviso-legal', texto: 'Aviso legal' },
   { href: '/politica-privacidad', texto: 'Política de privacidad' },
   { href: '/politica-cookies', texto: 'Política de cookies' },
+  { href: '/condiciones-garantia', texto: 'Condiciones de garantía' },
 ];
 
 /**

@@ -97,12 +97,12 @@ export default function PoliticaPrivacidad() {
 
       <h2>3. Cuánto tiempo conservamos los datos</h2>
       <p>
-        Las solicitudes de presupuesto que no se contratan se conservan durante{' '}
-        <Pendiente>plazo que decida el titular, por ejemplo 12 meses</Pendiente>. Si contratas el trabajo, los datos se conservan mientras dure la
-        relación y, después, durante los plazos que exige la ley (por ejemplo, la normativa fiscal). Los datos técnicos de navegación se conservan el
-        tiempo que fija el proveedor de alojamiento.
+        Las solicitudes de presupuesto que no se contratan se conservan durante <strong>6 meses</strong> desde el último contacto, por si quieres
+        retomar el presupuesto, y después se eliminan junto con las fotos adjuntas. Si contratas el trabajo, los datos se conservan mientras dure la
+        relación y su garantía y, después, se bloquean durante los plazos que exige la ley (hasta 6 años por las obligaciones fiscales y
+        contables). Los datos técnicos de navegación se conservan el tiempo que fija el proveedor de alojamiento.
       </p>
-      <Revisar>plazos de conservación definitivos.</Revisar>
+      <Revisar>plazos de conservación propuestos (6 meses para solicitudes no contratadas; hasta 6 años de bloqueo por obligaciones legales).</Revisar>
 
       <h2>4. Quién recibe los datos</h2>
       <p>No vendemos ni cedemos tus datos a terceros, salvo obligación legal. Para que la web funcione intervienen estos proveedores, que tratan los datos por cuenta del responsable:</p>
