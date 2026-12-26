@@ -288,6 +288,13 @@
       transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: calc(var(--orden, 0) * 90ms);
   }
+  /* Móvil: mismo movimiento escalonado pero sin desenfoque, que es lo que más cuesta en teléfonos lentos */
+  @media (max-width: 767px) {
+    .revelar-activo [data-revelar]:not(.revelado),
+    .revelar-activo [data-revelar-grupo] > :not(.revelado) {
+      filter: none;
+    }
+  }
   /* Al salir de la pantalla se oculta sin transición: así puede volver a revelarse al regresar */
   .revelar-activo [data-revelar]:not(.revelado),
   .revelar-activo [data-revelar-grupo] > :not(.revelado) {
