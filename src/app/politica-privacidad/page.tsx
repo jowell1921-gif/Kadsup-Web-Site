@@ -15,6 +15,10 @@ const { legal } = negocio;
 
 // El texto del asistente nombra al proveedor que esté configurado (se lee al compilar)
 const textosProveedor = {
+  cloudflare: {
+    completo: 'Cloudflare Workers AI (Cloudflare, Inc., Estados Unidos), que ejecuta el modelo de lenguaje Gemma de Google',
+    corto: 'Cloudflare, Inc. (Workers AI)',
+  },
   mistral: { completo: 'la API de Mistral AI (Mistral AI SAS, Francia)', corto: 'Mistral AI (Francia)' },
   gemini: { completo: 'la API de Google Gemini (Google LLC / Google Ireland Limited)', corto: 'Google (API de Gemini)' },
 } as const;
@@ -74,7 +78,8 @@ export default function PoliticaPrivacidad() {
         <li>Base jurídica: tu consentimiento al usar el asistente (art. 6.1.a RGPD). Su uso está dirigido a mayores de 18 años.</li>
       </ul>
       <Revisar>
-        condiciones de tratamiento de datos del proveedor de IA contratado antes de activar el asistente. Con el plan gratuito de Mistral hay que
+        condiciones de tratamiento de datos del proveedor de IA contratado antes de activar el asistente (con Cloudflare, su acuerdo de
+        tratamiento de datos y las garantías de la transferencia a EE. UU.). Con el plan gratuito de Mistral hay que
         desactivar en su panel el uso de las conversaciones para entrenar sus modelos; con Gemini, solo se permite el plan de pago en el EEE.
       </Revisar>
 

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { esquemaPeticionAsistente } from '@/validations/asistente';
-import { proveedorAsistente, responderAsistente } from '@/lib/asistente/proveedor';
+import { ErrorLimiteProveedor, proveedorAsistente, responderAsistente } from '@/lib/asistente/proveedor';
 import { crearLimitador } from '@/lib/limite-peticiones';
 import { ipDe, origenPermitido } from '@/lib/peticion';
 
@@ -48,6 +48,9 @@ export async function POST(request: NextRequest) {
   } catch (e) {
     // El detalle queda en el registro del servidor; al usuario no se le muestra
     console.error(`[asistente] Error al llamar a ${proveedor}:`, e instanceof Error ? e.message : e);
+    if (e instanceof ErrorLimiteProveedor) {
+      return error('Kadsup IA ha respondido muchas preguntas hoy y vuelve mañana. Mientras tanto, escríbenos por WhatsApp o llámanos.', 503);
+    }
     return error('No he podido responder ahora mismo. Inténtalo de nuevo o llámanos.', 502);
   }
 }
