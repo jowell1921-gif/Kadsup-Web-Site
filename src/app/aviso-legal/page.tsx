@@ -56,7 +56,8 @@ export default function AvisoLegal() {
         adecuados, como se explica en cada servicio.
       </p>
       <p>
-        Algunas fotografías de la web son ilustrativas y no corresponden necesariamente a trabajos realizados por {negocio.nombre}.
+        Las imágenes de la web se han creado con inteligencia artificial con fines ilustrativos y no corresponden a trabajos
+        realizados por {negocio.nombre}.
       </p>
       <Revisar>condiciones de garantía de los trabajos, que debe facilitar el titular si se quieren publicar.</Revisar>
 
@@ -76,7 +77,10 @@ export default function AvisoLegal() {
         Las marcas de terceros que se mencionan (por ejemplo, fabricantes de selladores como Pattex, Quilosa, Fischer, Ceys o Soudal) pertenecen a sus
         titulares y se citan solo para describir los materiales que se usan, sin que exista relación comercial con ellos.
       </p>
-      <Revisar>confirmar con el titular la autoría o licencia de las fotografías y del logotipo.</Revisar>
+      <Revisar>
+        cuando el cliente envíe fotografías reales de sus trabajos, sustituir las imágenes generadas con IA y actualizar este
+        párrafo. Confirmar también la autoría o licencia del logotipo.
+      </Revisar>
 
       <h2>7. Responsabilidad y enlaces</h2>
       <p>

@@ -319,3 +319,21 @@
   from { clip-path: inset(100% 0 0 0); transform: scale(1.08); }
   to { clip-path: inset(0 0 0 0); transform: scale(1); }
 }
+
+/* Logo: "respiro" sutil, crece y se encoge despacio (petición del cliente).
+   Solo transform, para que no cueste rendimiento; sin animación con movimiento reducido. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-respira {
+    transform-origin: center;
+    animation: respirar 4.5s ease-in-out infinite;
+  }
+  @keyframes respirar {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.04);
+    }
+  }
+}

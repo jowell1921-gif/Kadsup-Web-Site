@@ -13,9 +13,9 @@ export const negocio = {
     enlace: 'tel:+34640837806',
   },
   whatsapp: {
-    // PENDIENTE de confirmar por el cliente. Formato internacional sin "+", p. ej. '34600000000'.
-    // Mientras sea null, los botones de WhatsApp se muestran desactivados.
-    numero: null as string | null,
+    // Confirmado el 26/12/2026: 640 83 78 06. Formato internacional sin "+".
+    // Con null, los botones de WhatsApp se muestran desactivados.
+    numero: '34640837806' as string | null,
   },
   instagram: {
     usuario: 'KADSUP',
