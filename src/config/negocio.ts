@@ -1,6 +1,6 @@
 /**
  * Datos del negocio. Todo lo marcado como PENDIENTE debe confirmarlo el cliente
- * antes de publicar (ver CLAUDE.md, sección 2).
+ * antes de publicar.
  */
 export const PENDIENTE = 'PENDIENTE' as const;
 

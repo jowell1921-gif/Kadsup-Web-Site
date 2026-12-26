@@ -310,7 +310,7 @@ function Campo({ id, etiqueta, opcional, error, ayuda, ancho, children }: { id: 
 
 /**
  * Primera capa de información (RGPD, art. 13). BORRADOR: los datos del titular están pendientes
- * y el texto debe revisarlo el responsable antes de publicar (CLAUDE.md, sección 11).
+ * y el texto debe revisarlo el responsable antes de publicar.
  */
 function InfoPrivacidad() {
   return (

@@ -2,7 +2,7 @@
  * Datos estructurados (JSON-LD, vocabulario schema.org) para que los buscadores entiendan
  * quién es el negocio, qué servicios ofrece y dónde está cada página.
  *
- * Regla de CLAUDE.md (sección 9): solo información verificada. Por eso NO se incluyen dirección,
+ * Regla del proyecto: solo información verificada. Por eso NO se incluyen dirección,
  * horario, precios, valoraciones ni años de experiencia: se añadirán cuando el cliente los confirme.
  */
 import { negocio, PENDIENTE } from '@/config/negocio';

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Sistema de diseño Kadsup (CLAUDE.md, sección 5).
+ * Sistema de diseño Kadsup.
  * Azules extraídos del logo. El azul claro no se usa para texto pequeño (no alcanza AA).
  */
 @theme {
@@ -288,6 +288,11 @@
       transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: calc(var(--orden, 0) * 90ms);
   }
+  /* Al salir de la pantalla se oculta sin transición: así puede volver a revelarse al regresar */
+  .revelar-activo [data-revelar]:not(.revelado),
+  .revelar-activo [data-revelar-grupo] > :not(.revelado) {
+    transition: none;
+  }
 }
 
 @keyframes colgar {
@@ -325,7 +330,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .logo-respira {
     transform-origin: center;
-    animation: respirar 4.5s ease-in-out infinite;
+    animation: respirar 2.5s ease-in-out infinite;
   }
   @keyframes respirar {
     0%,
@@ -333,7 +338,7 @@
       transform: scale(1);
     }
     50% {
-      transform: scale(1.04);
+      transform: scale(1.06);
     }
   }
 }

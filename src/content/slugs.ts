@@ -1,5 +1,5 @@
 /**
- * Rutas de los servicios (CLAUDE.md, sección 4). Archivo ligero, sin imágenes,
+ * Rutas de los servicios. Archivo ligero, sin imágenes,
  * para poder usarlo también en el Proxy.
  */
 export const SLUGS_SERVICIOS = [

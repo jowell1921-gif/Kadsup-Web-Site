@@ -9,7 +9,11 @@ import { BannerCookies } from '@/components/legal/BannerCookies';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { sitio } from '@/config/sitio';
 import { grafo, nodoNegocio, nodoWeb } from '@/lib/seo/datos-estructurados';
+import { nombresProveedor, proveedorAsistente } from '@/lib/asistente/configuracion';
 import './globals.css';
+
+// Proveedor de IA del asistente según la clave configurada (null = sin asistente)
+const proveedor = proveedorAsistente();
 
 /*
  * Activa el revelado antes del primer pintado para que no haya parpadeo.
@@ -62,8 +66,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="contenido" tabIndex={-1} className="flex-1 outline-none">{children}</main>
         <Footer />
         <WhatsAppWidget />
-        {/* El asistente solo aparece si la clave de Gemini está configurada (se lee al compilar) */}
-        {process.env.GEMINI_API_KEY ? <AsistenteIA /> : null}
+        {/* El asistente solo aparece si hay clave de Mistral o de Gemini (se lee al compilar) */}
+        {proveedor ? <AsistenteIA proveedor={nombresProveedor[proveedor]} /> : null}
         <RevelarAlScroll />
         <BannerCookies />
       </body>

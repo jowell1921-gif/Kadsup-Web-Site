@@ -3,6 +3,7 @@ import { metadatosPagina } from '@/lib/seo/metadatos';
 import Link from 'next/link';
 import { DatoTitular, PaginaLegal, Pendiente, Revisar } from '@/components/legal/PaginaLegal';
 import { negocio } from '@/config/negocio';
+import { proveedorAsistente } from '@/lib/asistente/configuracion';
 
 export const metadata: Metadata = metadatosPagina({
   titulo: 'Política de privacidad',
@@ -11,6 +12,16 @@ export const metadata: Metadata = metadatosPagina({
 });
 
 const { legal } = negocio;
+
+// El texto del asistente nombra al proveedor que esté configurado (se lee al compilar)
+const textosProveedor = {
+  mistral: { completo: 'la API de Mistral AI (Mistral AI SAS, Francia)', corto: 'Mistral AI (Francia)' },
+  gemini: { completo: 'la API de Google Gemini (Google LLC / Google Ireland Limited)', corto: 'Google (API de Gemini)' },
+} as const;
+const proveedorConfigurado = proveedorAsistente();
+const proveedorIA = proveedorConfigurado
+  ? textosProveedor[proveedorConfigurado]
+  : { completo: 'el proveedor de inteligencia artificial que se indica en el propio chat', corto: 'el proveedor que se indica en el propio chat' };
 
 export default function PoliticaPrivacidad() {
   const correo = <DatoTitular valor={legal.correo} descripcion="correo para ejercer los derechos" />;
@@ -56,13 +67,16 @@ export default function PoliticaPrivacidad() {
       <h3>Asistente de inteligencia artificial</h3>
       <ul>
         <li>
-          Si el asistente está disponible, tus preguntas se envían a la API de Google Gemini (Google LLC / Google Ireland Limited) para generar la
-          respuesta. El propio chat te avisa de que es una inteligencia artificial.
+          Si el asistente está disponible, tus preguntas se envían a {proveedorIA.completo} para generar la respuesta. El propio chat te avisa de
+          que es una inteligencia artificial y de qué proveedor la presta.
         </li>
         <li>No escribas datos personales en el chat: no los necesitamos para responderte. La web no guarda las conversaciones.</li>
         <li>Base jurídica: tu consentimiento al usar el asistente (art. 6.1.a RGPD). Su uso está dirigido a mayores de 18 años.</li>
       </ul>
-      <Revisar>condiciones de tratamiento de datos de la API de Gemini en el plan de pago contratado, antes de activar el asistente.</Revisar>
+      <Revisar>
+        condiciones de tratamiento de datos del proveedor de IA contratado antes de activar el asistente. Con el plan gratuito de Mistral hay que
+        desactivar en su panel el uso de las conversaciones para entrenar sus modelos; con Gemini, solo se permite el plan de pago en el EEE.
+      </Revisar>
 
       <h3>Navegación por la web</h3>
       <ul>
@@ -90,7 +104,7 @@ export default function PoliticaPrivacidad() {
       <ul>
         <li>Alojamiento de la web: <Pendiente>proveedor definitivo (previsto: Vercel Inc.)</Pendiente>.</li>
         <li>Envío de las solicitudes por correo al negocio: <Pendiente>proveedor definitivo (previsto: Resend)</Pendiente>.</li>
-        <li>Asistente de inteligencia artificial, si está activo: Google (API de Gemini).</li>
+        <li>Asistente de inteligencia artificial, si está activo: {proveedorIA.corto}.</li>
         <li>Correo electrónico del negocio: <Pendiente>proveedor del buzón que se cree con el dominio</Pendiente>.</li>
       </ul>
       <p>

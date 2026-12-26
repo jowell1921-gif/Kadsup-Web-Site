@@ -11,10 +11,10 @@ const BIENVENIDA: MensajeAsistente = {
 };
 
 /**
- * Chat con el asistente de IA (Gemini, llamado desde /api/asistente).
- * Informa del uso de IA, pide no escribir datos personales y no inventa precios.
+ * Chat con el asistente de IA (Mistral o Gemini, llamado siempre desde /api/asistente).
+ * Informa del uso de IA y del proveedor, pide no escribir datos personales y no inventa precios.
  */
-export function AsistenteIA() {
+export function AsistenteIA({ proveedor }: { proveedor: string }) {
   const [abierto, setAbierto] = useState(false);
   const [mensajes, setMensajes] = useState<MensajeAsistente[]>([BIENVENIDA]);
   const [texto, setTexto] = useState('');
@@ -87,7 +87,7 @@ export function AsistenteIA() {
           <div className="azulejo px-5 py-4 text-white">
             <p className="font-serif text-xl">Pregúntanos</p>
             <p className="mt-1 text-[13px] leading-snug text-white/90">
-              Asistente con inteligencia artificial (Google Gemini). Puede equivocarse: el presupuesto lo confirma el profesional. No escribas datos personales. Para mayores de 18 años.
+              Asistente con inteligencia artificial ({proveedor}). Puede equivocarse: el presupuesto lo confirma el profesional. No escribas datos personales. Para mayores de 18 años.
             </p>
           </div>
 

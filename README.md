@@ -1,7 +1,7 @@
 # Kadsup: web corporativa
 
 Web de Kadsup, servicios de instalación, montaje y pequeñas reparaciones del hogar en Madrid.
-Desarrollada por Lowbit Kode. Las reglas del proyecto están en `CLAUDE.md`.
+Desarrollada por Lowbit Kode.
 
 ## Puesta en marcha
 
@@ -46,5 +46,5 @@ Para añadir un servicio: su ruta en `content/slugs.ts` y sus datos en `content/
 
 ## Decisiones
 
-- Diseño aprobado el 21/12/2026: base "Azulejo de Madrid", con la foto en arco, el plano técnico y el tablero de herramientas (ver `CLAUDE.md`, sección 5).
+- Diseño aprobado el 21/12/2026: base "Azulejo de Madrid", con la foto en arco, el plano técnico y el tablero de herramientas.
 - Con Cache Components, `notFound()` dentro de una página responde con estado 200. Por eso las rutas de servicio se validan en `src/proxy.ts`.

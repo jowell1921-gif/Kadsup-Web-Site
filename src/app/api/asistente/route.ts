@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { esquemaPeticionAsistente } from '@/validations/asistente';
-import { asistenteConfigurado, responderConGemini } from '@/lib/asistente/gemini';
+import { proveedorAsistente, responderAsistente } from '@/lib/asistente/proveedor';
 import { crearLimitador } from '@/lib/limite-peticiones';
 import { ipDe, origenPermitido } from '@/lib/peticion';
 
@@ -17,7 +17,8 @@ function error(mensaje: string, estado: number) {
 }
 
 export async function POST(request: NextRequest) {
-  if (!asistenteConfigurado()) {
+  const proveedor = proveedorAsistente();
+  if (!proveedor) {
     return error('El asistente no está disponible ahora mismo.', 503);
   }
 
@@ -42,11 +43,11 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const respuesta = await responderConGemini(validacion.data.mensajes);
+    const respuesta = await responderAsistente(proveedor, validacion.data.mensajes);
     return NextResponse.json({ respuesta });
   } catch (e) {
     // El detalle queda en el registro del servidor; al usuario no se le muestra
-    console.error('[asistente] Error al llamar a Gemini:', e instanceof Error ? e.message : e);
+    console.error(`[asistente] Error al llamar a ${proveedor}:`, e instanceof Error ? e.message : e);
     return error('No he podido responder ahora mismo. Inténtalo de nuevo o llámanos.', 502);
   }
 }

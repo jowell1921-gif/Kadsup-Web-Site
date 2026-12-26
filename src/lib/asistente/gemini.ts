@@ -1,4 +1,4 @@
-// Solo se importa desde el Route Handler (src/app/api/asistente/route.ts): nunca desde el cliente.
+// Solo se importa desde el servidor (a través de proveedor.ts): nunca desde el cliente.
 import { GoogleGenAI } from '@google/genai';
 import { instruccionesAsistente } from '@/lib/asistente/contexto';
 import type { MensajeAsistente } from '@/validations/asistente';
@@ -7,10 +7,6 @@ import type { MensajeAsistente } from '@/validations/asistente';
 const MODELO_POR_DEFECTO = 'gemini-3.5-flash-lite';
 
 let cliente: GoogleGenAI | null = null;
-
-export function asistenteConfigurado(): boolean {
-  return Boolean(process.env.GEMINI_API_KEY);
-}
 
 function obtenerCliente(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;

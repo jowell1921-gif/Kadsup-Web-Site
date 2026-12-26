@@ -1,6 +1,6 @@
 import { CabeceraSeccion, Contenedor } from '@/components/ui/Seccion';
 
-// Solo ventajas respaldadas por la información del cliente (CLAUDE.md, sección 6)
+// Solo ventajas respaldadas por la información del cliente
 const ventajas = [
   { titulo: 'Atención profesional', texto: 'Hablas directamente con quien hace el trabajo.' },
   { titulo: 'Presupuestos sin compromiso', texto: 'Conoces el precio antes de decidir.' },

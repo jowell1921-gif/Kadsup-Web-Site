@@ -3,7 +3,7 @@
  *
  * SITIO_URL (variable de entorno, p. ej. https://www.kadsup.es) se rellena cuando exista el dominio.
  * Mientras no esté, la web se marca como "no indexar" y robots.txt bloquea a los buscadores:
- * así ninguna versión de prueba aparece en Google antes de publicar (CLAUDE.md: no publicar sin autorización).
+ * así ninguna versión de prueba aparece en Google antes de publicar (no se publica sin autorización).
  * Las variables se leen al compilar.
  */
 const configurada = process.env.SITIO_URL?.trim().replace(/\/+$/, '') || null;

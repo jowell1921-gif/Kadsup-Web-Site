@@ -15,7 +15,7 @@ const legales = [
 
 /**
  * Página legal. Mientras los textos sean borrador, se muestra un aviso visible:
- * CLAUDE.md (sección 11) pide no presentarlos como asesoramiento jurídico definitivo.
+ * No deben presentarse como asesoramiento jurídico definitivo.
  */
 export function PaginaLegal({ titulo, ruta, children }: { titulo: string; ruta: string; children: ReactNode }) {
   return (

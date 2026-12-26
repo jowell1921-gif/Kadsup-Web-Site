@@ -1,7 +1,7 @@
 /**
  * Catálogo de servicios. Es la única fuente de datos: de aquí salen la portada,
  * el catálogo, el menú, las páginas de cada servicio, el tablero, el asistente y (más adelante) el sitemap.
- * Contenido basado exclusivamente en la información del cliente (CLAUDE.md, sección 3):
+ * Contenido basado exclusivamente en la información del cliente:
  * sin precios, plazos ni condiciones que no haya confirmado.
  *
  * El orden del array es el del menú y el catálogo: principales, cocina y baño, montaje y decoración.

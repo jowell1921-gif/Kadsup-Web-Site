@@ -1,6 +1,6 @@
 /**
  * Validación de la solicitud de presupuesto. El mismo esquema se usa en el navegador
- * (React Hook Form) y en el servidor (Route Handler), como pide CLAUDE.md (sección 7).
+ * (React Hook Form) y en el servidor (Route Handler).
  */
 import { z } from 'zod';
 import { SLUGS_SERVICIOS } from '@/content/slugs';
