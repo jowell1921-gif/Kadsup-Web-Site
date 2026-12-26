@@ -437,7 +437,7 @@
     --mirada: 28px;
   }
   .tablero .ojo-cinta {
-    --mirada: 11px;
+    --mirada: -11px; /* negativo: mira al lado contrario que la burbuja del nivel */
   }
 }
 @keyframes mirar {
