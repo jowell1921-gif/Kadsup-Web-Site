@@ -349,3 +349,76 @@
     }
   }
 }
+
+/* Kadsup IA: llave y destornillador cruzados (EmblemaKadsupIA.tsx) */
+.kia-llave,
+.kia-destornillador {
+  transform-box: view-box;
+  transform-origin: 20px 20px;
+}
+.kia-llave {
+  transform: rotate(45deg);
+}
+.kia-destornillador {
+  transform: rotate(-45deg);
+}
+.kia-destello {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Al aparecer, las herramientas se abren en cruz; después "chocan" de vez en cuando */
+  .kia .kia-llave {
+    animation:
+      kia-abrir-llave 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both,
+      kia-chocar-llave 6s 2.4s ease-in-out infinite;
+  }
+  .kia .kia-destornillador {
+    animation:
+      kia-abrir-destornillador 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both,
+      kia-chocar-destornillador 6s 2.4s ease-in-out infinite;
+  }
+  .kia .kia-destello {
+    animation: kia-destellar 3s 1s ease-in-out infinite;
+  }
+  /* Pensando: trabajan como unas tijeras */
+  .kia.kia-pensando .kia-llave {
+    animation: kia-tijera-llave 0.7s ease-in-out infinite alternate;
+  }
+  .kia.kia-pensando .kia-destornillador {
+    animation: kia-tijera-destornillador 0.7s ease-in-out infinite alternate;
+  }
+  .kia.kia-pensando .kia-destello {
+    animation: kia-destellar 0.7s ease-in-out infinite;
+  }
+}
+@keyframes kia-abrir-llave {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(45deg); }
+}
+@keyframes kia-abrir-destornillador {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-45deg); }
+}
+@keyframes kia-chocar-llave {
+  0%, 10%, 100% { transform: rotate(45deg); }
+  4% { transform: rotate(33deg); }
+  7% { transform: rotate(49deg); }
+}
+@keyframes kia-chocar-destornillador {
+  0%, 10%, 100% { transform: rotate(-45deg); }
+  4% { transform: rotate(-33deg); }
+  7% { transform: rotate(-49deg); }
+}
+@keyframes kia-tijera-llave {
+  from { transform: rotate(45deg); }
+  to { transform: rotate(18deg); }
+}
+@keyframes kia-tijera-destornillador {
+  from { transform: rotate(-45deg); }
+  to { transform: rotate(-18deg); }
+}
+@keyframes kia-destellar {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.55); opacity: 0.55; }
+}

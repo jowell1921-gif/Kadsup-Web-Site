@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { MessageCircleQuestion, Send, X } from 'lucide-react';
+import { Send, X } from 'lucide-react';
+import { EmblemaKadsupIA } from '@/components/ui/EmblemaKadsupIA';
 import { LIMITE_CARACTERES, LIMITE_MENSAJES } from '@/config/asistente';
 import type { MensajeAsistente } from '@/validations/asistente';
 
 const BIENVENIDA: MensajeAsistente = {
   rol: 'asistente',
-  texto: 'Hola. Puedo contarte qué incluye cada servicio y cómo pedir presupuesto. ¿Qué necesitas?',
+  texto: 'Hola, soy Kadsup IA. Puedo contarte qué incluye cada servicio y cómo pedir presupuesto. ¿Qué necesitas instalar o reparar?',
 };
 
 /**
@@ -83,10 +84,18 @@ export function AsistenteIA({ proveedor }: { proveedor: string }) {
   return (
     <div className="fixed bottom-4 left-4 z-40 flex flex-col items-start gap-3 sm:bottom-6 sm:left-6">
       {abierto && (
-        <div id={panelId} role="dialog" aria-label="Asistente de Kadsup" className="flex h-[min(520px,calc(100dvh-7rem))] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_18px_40px_-12px_rgba(7,39,71,.35)] ring-1 ring-noche/10">
+        <div id={panelId} role="dialog" aria-label="Kadsup IA" className="flex h-[min(540px,calc(100dvh-7rem))] w-[min(370px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_18px_40px_-12px_rgba(7,39,71,.35)] ring-1 ring-noche/10">
           <div className="azulejo px-5 py-4 text-white">
-            <p className="font-serif text-xl">Pregúntanos</p>
-            <p className="mt-1 text-[13px] leading-snug text-white/90">
+            <div className="flex items-center gap-3">
+              <span className="flex size-12 flex-none items-center justify-center rounded-full bg-white text-kadsup [--kia-destello:var(--color-claro)]">
+                <EmblemaKadsupIA pensando={enviando} className="size-8" />
+              </span>
+              <div>
+                <p className="font-serif text-[22px] leading-none">Kadsup IA</p>
+                <p className="mt-1 text-[13px] text-white/90">{enviando ? 'Pensando…' : 'Te ayuda con tu instalación'}</p>
+              </div>
+            </div>
+            <p className="mt-3 text-[12.5px] leading-snug text-white/85">
               Asistente con inteligencia artificial ({proveedor}). Puede equivocarse: el presupuesto lo confirma el profesional. No escribas datos personales. Para mayores de 18 años.
             </p>
           </div>
@@ -97,11 +106,16 @@ export function AsistenteIA({ proveedor }: { proveedor: string }) {
                 key={i}
                 className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-[15px] leading-snug whitespace-pre-line ${m.rol === 'usuario' ? 'ml-auto bg-kadsup text-white' : 'bg-niebla text-noche'}`}
               >
-                <span className="sr-only">{m.rol === 'usuario' ? 'Tú: ' : 'Asistente: '}</span>
+                <span className="sr-only">{m.rol === 'usuario' ? 'Tú: ' : 'Kadsup IA: '}</span>
                 {m.texto}
               </p>
             ))}
-            {enviando && <p className="w-fit rounded-xl bg-niebla px-3.5 py-2.5 text-[15px] text-suave">Escribiendo…</p>}
+            {enviando && (
+              <p className="flex w-fit items-center gap-2 rounded-xl bg-niebla px-3.5 py-2.5 text-[15px] text-suave">
+                <EmblemaKadsupIA pensando className="size-5 text-kadsup" />
+                Kadsup IA está pensando…
+              </p>
+            )}
           </div>
 
           <form onSubmit={enviar} className="border-t border-niebla p-3">
@@ -137,11 +151,13 @@ export function AsistenteIA({ proveedor }: { proveedor: string }) {
         onClick={() => setAbierto((v) => !v)}
         aria-expanded={abierto}
         aria-controls={panelId}
-        aria-label={abierto ? 'Cerrar el asistente' : 'Abrir el asistente'}
-        className="flex h-14 items-center gap-2.5 rounded-full bg-white px-5 font-semibold text-kadsup shadow-[0_10px_24px_-8px_rgba(7,39,71,.45)] ring-[1.5px] ring-kadsup transition-colors hover:bg-niebla"
+        aria-label={abierto ? 'Cerrar Kadsup IA' : 'Abrir Kadsup IA, el asistente'}
+        className="flex h-14 items-center gap-2.5 rounded-full bg-white pr-5 pl-2 font-semibold text-kadsup shadow-[0_10px_24px_-8px_rgba(7,39,71,.45)] ring-[1.5px] ring-kadsup transition-colors hover:bg-niebla max-sm:pr-2"
       >
-        {abierto ? <X className="size-5" aria-hidden="true" /> : <MessageCircleQuestion className="size-5" aria-hidden="true" />}
-        <span aria-hidden="true" className="hidden sm:inline">{abierto ? 'Cerrar' : 'Pregúntanos'}</span>
+        <span className="flex size-10 items-center justify-center rounded-full bg-kadsup text-white [--kia-destello:#BFD6EA]">
+          {abierto ? <X className="size-5" aria-hidden="true" /> : <EmblemaKadsupIA pensando={enviando} className="size-7" />}
+        </span>
+        <span aria-hidden="true" className="hidden sm:inline">{abierto ? 'Cerrar' : 'Kadsup IA'}</span>
       </button>
     </div>
   );
