@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Send, X } from 'lucide-react';
 import { EmblemaKadsupIA } from '@/components/ui/EmblemaKadsupIA';
-import { LIMITE_CARACTERES, LIMITE_MENSAJES } from '@/config/asistente';
+import { LIMITE_CARACTERES, LIMITE_CARACTERES_RESPUESTA, LIMITE_MENSAJES } from '@/config/asistente';
 import type { MensajeAsistente } from '@/validations/asistente';
 
 const BIENVENIDA: MensajeAsistente = {
@@ -47,7 +47,11 @@ export function AsistenteIA({ proveedor }: { proveedor: string }) {
     e.preventDefault();
     if (enviando) return;
     // La bienvenida es fija: no se envía al servidor
-    const historial = [...mensajes.slice(1), { rol: 'usuario' as const, texto: texto.trim() }].slice(-LIMITE_MENSAJES);
+    // Las respuestas largas se recortan al reenviarlas como historial (el chat las sigue mostrando enteras)
+    const historial: MensajeAsistente[] = [
+      ...mensajes.slice(1).map((m) => (m.rol === 'asistente' ? { ...m, texto: m.texto.slice(0, LIMITE_CARACTERES_RESPUESTA) } : m)),
+      { rol: 'usuario' as const, texto: texto.trim() },
+    ].slice(-LIMITE_MENSAJES);
     // Zod se descarga solo al enviar, no en cada página (el chat está en todas)
     let esquema;
     try {

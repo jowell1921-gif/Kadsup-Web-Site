@@ -34,6 +34,8 @@ export async function responderConCloudflare(mensajes: MensajeAsistente[]): Prom
       ],
       max_tokens: 400,
       temperature: 0.3,
+      // Gemma 4 "razona" antes de responder y gastaría los tokens en eso: se desactiva para que conteste directo
+      chat_template_kwargs: { enable_thinking: false },
     }),
     signal: AbortSignal.timeout(TIEMPO_MAXIMO_MS),
     cache: 'no-store',

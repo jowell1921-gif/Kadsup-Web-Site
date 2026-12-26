@@ -10,7 +10,8 @@ const comprobarLimite = crearLimitador([
   { maximo: 40, ventanaMs: 24 * 60 * 60_000 },
 ]);
 
-const TAMANO_MAXIMO_BYTES = 16_000;
+// 12 mensajes como máximo: 500 caracteres por pregunta y 1.500 por respuesta, con margen para tildes y JSON
+const TAMANO_MAXIMO_BYTES = 24_000;
 
 function error(mensaje: string, estado: number) {
   return NextResponse.json({ error: mensaje }, { status: estado });
