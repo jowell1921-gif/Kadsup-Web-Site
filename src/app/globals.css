@@ -422,3 +422,48 @@
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(0.55); opacity: 0.55; }
 }
+
+/* Tablero: la burbuja del nivel y el centro de la cinta "miran" de un lado a otro (TableroHerramientas.tsx) */
+.tablero .ojo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tablero .ojo {
+    animation: mirar 5s ease-in-out 1.5s infinite;
+  }
+  /* Cuánto se desplaza cada ojo: lo que cabe en el hueco del nivel y en el rollo de la cinta */
+  .tablero .ojo-nivel {
+    --mirada: 28px;
+  }
+  .tablero .ojo-cinta {
+    --mirada: 11px;
+  }
+}
+@keyframes mirar {
+  0%,
+  14%,
+  48%,
+  56%,
+  90%,
+  100% {
+    transform: translateX(0);
+  }
+  22%,
+  40% {
+    transform: translateX(calc(var(--mirada) * -1));
+  }
+  64%,
+  82% {
+    transform: translateX(var(--mirada));
+  }
+}
+
+/* El área principal recibe el foco al usar "Saltar al contenido" (tabIndex -1). Al hacer clic en un texto,
+   el navegador dibujaba ahí el cursor de escritura y parecía un campo: se oculta, salvo en los campos reales. */
+#contenido {
+  caret-color: transparent;
+}
+#contenido :is(input, textarea, select, [contenteditable='true']) {
+  caret-color: auto;
+}

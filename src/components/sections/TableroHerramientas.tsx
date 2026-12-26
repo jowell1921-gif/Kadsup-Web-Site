@@ -31,20 +31,21 @@ export function TableroHerramientas() {
       <Contenedor>
         <div data-revelar className="azulejo azulejo-vivo sin-recorte rounded-[22px] p-3.5">
           <div className="grid items-center gap-10 rounded-xl bg-cal px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[1.05fr_.95fr]">
-            <div className="min-w-0">
-              <h2 id="contacto-titulo" className="font-serif text-[clamp(34px,3.8vw,50px)] leading-[1.08] text-kadsup">
+            <div className="min-w-0 caret-transparent">
+              {/* Textos informativos: sin cursor de texto ni selección al hacer clic, para que no parezcan un campo para escribir */}
+              <h2 id="contacto-titulo" className="pointer-events-none select-none font-serif text-[clamp(34px,3.8vw,50px)] leading-[1.08] text-kadsup">
                 ¿Qué necesitas instalar o reparar?
               </h2>
-              <p className="mt-4 max-w-[27em] text-[19px] text-suave">
+              <p className="pointer-events-none mt-4 max-w-[27em] select-none text-[19px] text-suave">
                 Cuéntanos qué trabajo necesitas y te ofreceremos un presupuesto sin compromiso.
               </p>
 
               <div className="relative mt-9 border-t-2 border-noche pt-6">
-                <p id="frase-servicio-etiqueta" className="mb-1.5 block text-[15px] text-suave">
+                <p id="frase-servicio-etiqueta" className="pointer-events-none mb-1.5 block select-none text-[15px] text-suave">
                   Elige tu trabajo y te preparamos el mensaje
                 </p>
                 <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1 text-[clamp(24px,2.6vw,34px)] leading-tight font-semibold tracking-[-0.02em]">
-                  Necesito
+                  <span className="pointer-events-none select-none">Necesito</span>
                   <SelectorServicio grupos={gruposSelector} valor={slug} onCambio={setSlug} etiquetadoPor="frase-servicio-etiqueta" />
                 </div>
               </div>
@@ -71,7 +72,8 @@ export function TableroHerramientas() {
                 <Colgada herramienta="nivel" orden={0} activas={activas} slug={slug}>
                   <rect className="pieza" x="60" y="52" width="440" height="50" rx="8" />
                   <rect className="fija" x="236" y="63" width="88" height="28" rx="14" />
-                  <circle cx="282" cy="77" r="8" fill="var(--color-noche)" />
+                  {/* La burbuja del nivel "mira" de un lado a otro */}
+                  <circle className="ojo ojo-nivel" cx="282" cy="77" r="8" fill="var(--color-noche)" />
                   <path className="trazo" d="M100 62v30M460 62v30M226 70v14M334 70v14" />
                 </Colgada>
                 <Colgada herramienta="taladro" orden={1} activas={activas} slug={slug}>
@@ -100,7 +102,8 @@ export function TableroHerramientas() {
                   <rect className="pieza" x="326" y="470" width="9" height="36" rx="2" />
                   <rect className="pieza" x="60" y="416" width="108" height="104" rx="26" />
                   <circle className="fija" cx="114" cy="468" r="26" />
-                  <circle cx="114" cy="468" r="6" fill="var(--color-noche)" />
+                  {/* El centro del rollo de la cinta también "mira" de un lado a otro */}
+                  <circle className="ojo ojo-cinta" cx="114" cy="468" r="6" fill="var(--color-noche)" />
                 </Colgada>
                 <Colgada herramienta="silicona" orden={5} activas={activas} slug={slug}>
                   <path className="trazo" d="M354 426v20M354 436h14" />
