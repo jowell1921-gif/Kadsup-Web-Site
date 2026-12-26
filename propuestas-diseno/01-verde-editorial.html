@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta 1 · Verde editorial · Manitas Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#183D35;--verde-2:#24564A;--marfil:#F7F5EF;--carbon:#242725;--gris:#6B6D66;--linea:#DEDBD1;--blanco:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--carbon);background:var(--marfil);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--verde-2);outline-offset:3px}
+.muestra{background:var(--carbon);color:#fff;font-size:13px;text-align:center;padding:8px}
+.muestra a{color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--linea)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:Newsreader,serif;font-size:26px;font-weight:500;letter-spacing:-.01em;text-decoration:none}
+.logo span{color:var(--verde-2);font-style:italic}
+.nav ul{display:flex;gap:30px;list-style:none;padding:0;font-size:15px}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--verde-2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--verde);transition:background .2s,color .2s}
+.btn-p{background:var(--verde);color:#fff}
+.btn-p:hover{background:var(--verde-2)}
+.btn-s{color:var(--verde)}
+.btn-s:hover{background:var(--verde);color:#fff}
+.btn svg{width:18px;height:18px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:end;padding:80px 0 96px}
+h1{font-family:Newsreader,serif;font-weight:300;font-size:clamp(52px,7vw,104px);line-height:.96;letter-spacing:-.03em;color:var(--verde)}
+.hero p{font-size:20px;max-width:30em;margin:32px 0 40px;color:#3d403d}
+.acciones{display:flex;gap:14px;flex-wrap:wrap}
+.arco{aspect-ratio:4/5;border-radius:320px 320px 6px 6px;overflow:hidden}
+.ph{background:repeating-linear-gradient(135deg,#E9E6DC 0 2px,#EFECE4 2px 14px);display:flex;align-items:flex-end;padding:22px;color:var(--gris);font-size:14px;height:100%}
+.ph.oscuro{background:repeating-linear-gradient(135deg,#1f4a40 0 2px,#183D35 2px 14px);color:#b9cbc4}
+section{padding:104px 0}
+h2{font-family:Newsreader,serif;font-weight:400;font-size:clamp(36px,4.2vw,56px);line-height:1.05;letter-spacing:-.02em;color:var(--verde);max-width:16em}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.intro p{max-width:26em;color:var(--gris)}
+.principales{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.principal{background:var(--blanco);border-radius:6px;overflow:hidden;text-decoration:none;display:grid;grid-template-rows:260px auto}
+.principal .cuerpo{padding:28px 30px 32px}
+.principal h3{font-family:Newsreader,serif;font-weight:400;font-size:30px;letter-spacing:-.01em;color:var(--verde);margin-bottom:8px}
+.principal p{color:#4a4d49;font-size:16px}
+.principal .mas{display:inline-block;margin-top:18px;font-weight:600;font-size:14px;color:var(--verde-2);border-bottom:1px solid currentColor}
+.principal:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.comp{background:var(--verde);color:var(--marfil)}
+.comp h2{color:var(--marfil)}
+.comp .intro p{color:#b9cbc4}
+.lista{display:grid;grid-template-columns:repeat(2,1fr);column-gap:64px;list-style:none;padding:0}
+.lista li a{display:flex;justify-content:space-between;gap:24px;padding:24px 0;border-top:1px solid #2f5d52;text-decoration:none}
+.lista h3{font-family:Newsreader,serif;font-weight:400;font-size:24px}
+.lista p{color:#b9cbc4;font-size:15px;max-width:22em;text-align:right}
+.lista li a:hover h3{color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.porque{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
+.ventajas{display:grid;grid-template-columns:1fr 1fr;gap:36px 40px;list-style:none;padding:0}
+.ventajas h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.ventajas p{color:var(--gris);font-size:15px}
+.ventajas svg{width:26px;height:26px;color:var(--verde-2);margin-bottom:12px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;list-style:none;padding:0;counter-reset:p;border-top:1px solid var(--linea)}
+.pasos li{padding:36px 36px 0 0;counter-increment:p}
+.pasos li::before{content:counter(p);font-family:Newsreader,serif;font-size:72px;font-weight:300;color:var(--verde);line-height:1;display:block;margin-bottom:18px}
+.pasos h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.pasos p{color:var(--gris)}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+details{border-top:1px solid var(--linea);padding:22px 0}
+details:last-child{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;font-family:Newsreader,serif;font-size:23px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";font-family:Figtree;font-weight:400;color:var(--verde-2)}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:#4a4d49;max-width:36em}
+.final{background:var(--blanco);border-radius:6px;padding:80px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.final p{margin-top:18px;color:var(--gris);font-size:19px;max-width:28em}
+.final .acciones{flex-direction:column;align-items:stretch}
+.final .btn{justify-content:center}
+footer{padding:56px 0;border-top:1px solid var(--linea);font-size:14px;color:var(--gris)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.flotante{display:none}
+@media (max-width:900px){
+ .nav ul{display:none}
+ .hero,.porque,.faq,.final{grid-template-columns:1fr}
+ .hero{padding:48px 0 64px;gap:40px}
+ .arco{aspect-ratio:1/1}
+ .principales,.lista,.pasos{grid-template-columns:1fr}
+ .intro{flex-direction:column;align-items:start}
+ .lista p{text-align:left}
+ .lista li a{flex-direction:column;gap:4px}
+ .final{padding:40px 28px}
+ section{padding:72px 0}
+ .nav .btn{display:none}
+ .flotante{display:flex;position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--verde);color:#fff;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(24,61,53,.3)}
+ .flotante svg{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+img.foto{display:block;width:100%;height:100%;object-fit:cover;padding:0;background:none}
+</style>
+</head>
+<body>
+<div class="muestra">Propuesta 1 de 5: Verde editorial. Fotografías provisionales aportadas por el cliente. <a href="index.html">Ver todas las propuestas</a></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#">Manitas <span>Home</span></a>
+ <nav aria-label="Principal"><ul><li><a href="#servicios">Servicios</a></li><li><a href="#como">Cómo trabajamos</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
+ <a class="btn btn-p" href="https://wa.me/34640837806?text=Hola%2C%20quiero%20pedir%20presupuesto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12Z"/></svg>WhatsApp</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <h1>Tu hogar en buenas manos.</h1>
+  <p>Instalaciones, montajes y reparaciones profesionales. Soluciones para tu hogar en Madrid, con presupuesto sin compromiso.</p>
+  <div class="acciones">
+   <a class="btn btn-p" href="#contacto">Solicitar presupuesto</a>
+   <a class="btn btn-s" href="https://wa.me/34640837806?text=Hola%2C%20quiero%20pedir%20presupuesto">Contactar por WhatsApp</a>
+  </div>
+ </div>
+ <div class="arco"><img class="ph foto" src="../image/campana_cocina6.jpeg" alt="Cocina con campana de acero y azulejo blanco"></div>
+</div>
+
+<section id="servicios"><div class="wrap">
+ <div class="intro"><h2>Lo que más nos piden</h2><p>Cuatro servicios en los que trabajamos cada semana. Cada uno con lo que incluye y lo que no, explicado antes de empezar.</p></div>
+ <div class="principales">
+  <a class="principal" href="#"><img class="ph foto" src="../image/tv_colgada1.jpeg" alt="Televisor instalado en un hueco de pared blanca" loading="lazy"><div class="cuerpo"><h3>Instalación de televisores</h3><p>Montaje en pared de ladrillo o pladur, con soporte nivelado y comprobación de estabilidad.</p><span class="mas">Ver el servicio</span></div></a>
+  <a class="principal" href="#"><img class="ph foto" src="../image/bomba_de_presion.jpeg" alt="Termo eléctrico instalado en la pared de un baño" loading="lazy"><div class="cuerpo"><h3>Termos eléctricos</h3><p>Instalación de un termo nuevo o sustitución del que tienes. Valoramos antes las conexiones.</p><span class="mas">Ver el servicio</span></div></a>
+  <a class="principal" href="#"><img class="ph foto" src="../image/campana_cocina.jpeg" alt="Campana extractora de acero sobre pared de mármol" loading="lazy"><div class="cuerpo"><h3>Campanas extractoras</h3><p>Montaje, fijación e integración de la campana en el espacio de tu cocina.</p><span class="mas">Ver el servicio</span></div></a>
+  <a class="principal" href="#"><img class="ph foto" src="../image/manitas.jpeg" alt="Profesional montando un mueble con taladro" loading="lazy"><div class="cuerpo"><h3>Manitas del hogar</h3><p>Grifos, cuadros, cortinas, muebles y pequeñas reparaciones. Cuéntanos qué necesitas.</p><span class="mas">Ver el servicio</span></div></a>
+ </div>
+</div></section>
+
+<section class="comp"><div class="wrap">
+ <div class="intro"><h2>Y todo lo demás que tu casa necesita</h2><p>Instalaciones sobre tomas y puntos ya existentes, con el material adecuado para cada pared.</p></div>
+ <ul class="lista">
+  <li><a href="#"><h3>Tendederos exteriores</h3><p>Ventanas, terrazas, balcones y jardines.</p></a></li>
+  <li><a href="#"><h3>Sellado de baños</h3><p>Retirada de la silicona antigua y sellado nuevo.</p></a></li>
+  <li><a href="#"><h3>Cortinas, estores y cuadros</h3><p>Fijaciones según el peso y el tipo de pared.</p></a></li>
+  <li><a href="#"><h3>Lavadoras y lavavajillas</h3><p>Conexión a tomas existentes y prueba de fugas.</p></a></li>
+  <li><a href="#"><h3>Vitrocerámicas y hornos</h3><p>Encastre y conexión a instalación existente.</p></a></li>
+  <li><a href="#"><h3>Fregaderos, lavabos y grifos</h3><p>Renueva cocina o baño sin hacer obra.</p></a></li>
+  <li><a href="#"><h3>Lámparas y ventiladores</h3><p>Sobre un punto de luz que ya tengas.</p></a></li>
+  <li><a href="#"><h3>Montaje de muebles</h3><p>Módulos, cabeceros, molduras y zócalos.</p></a></li>
+ </ul>
+</div></section>
+
+<section><div class="wrap porque">
+ <h2>Por qué confiar tu casa a Manitas Home</h2>
+ <ul class="ventajas">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><h3>Atención profesional</h3><p>Hablas directamente con quien hace el trabajo.</p></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/></svg><h3>Presupuesto sin compromiso</h3><p>Sabes lo que vas a pagar antes de decidir.</p></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2Z"/></svg><h3>Herramientas adecuadas</h3><p>Llevamos lo necesario para cada instalación.</p></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 20 4M8 20h12"/></svg><h3>Trabajo limpio</h3><p>Dejamos la zona recogida al terminar.</p></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Asesoramiento previo</h3><p>Te ayudamos a elegir soporte, anclajes y materiales.</p></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><h3>Madrid y alrededores</h3><p>Vamos a tu domicilio con todo lo necesario.</p></li>
+ </ul>
+</div></section>
+
+<section id="como" style="padding-top:0"><div class="wrap">
+ <div class="intro"><h2>Así de sencillo</h2></div>
+ <ol class="pasos">
+  <li><h3>Cuéntanos qué necesitas</h3><p>Por WhatsApp, teléfono o formulario. Si puedes, envía fotos.</p></li>
+  <li><h3>Recibe tu presupuesto</h3><p>Gratis y sin compromiso, con lo que incluye el trabajo.</p></li>
+  <li><h3>Hacemos la instalación</h3><p>Acordamos el día y vamos a tu casa.</p></li>
+ </ol>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+ <h2>Preguntas frecuentes</h2>
+ <div>
+  <details open><summary>¿En qué zonas trabajáis?</summary><p>En Madrid capital y alrededores. Indícanos tu código postal y te confirmamos si llegamos.</p></details>
+  <details><summary>¿Realizáis instalaciones en pladur?</summary><p>Sí, siempre que la pared y su estructura sean aptas para el peso. Lo comprobamos antes de instalar.</p></details>
+  <details><summary>¿Puedo aportar mis propios materiales?</summary><p>Sí. También podemos proporcionarte determinados soportes, materiales y accesorios.</p></details>
+  <details><summary>¿Qué trabajos eléctricos no están incluidos?</summary><p>No creamos puntos de luz nuevos, no desplazamos tomas, no modificamos cableado ni instalamos enchufes nuevos.</p></details>
+ </div>
+</div></section>
+
+<section id="contacto" style="padding-top:0"><div class="wrap">
+ <div class="final">
+  <div><h2>¿Qué necesitas instalar o reparar?</h2><p>Cuéntanos qué trabajo necesitas y te ofreceremos un presupuesto sin compromiso.</p></div>
+  <div class="acciones">
+   <a class="btn btn-p" href="https://wa.me/34640837806?text=Hola%2C%20quiero%20pedir%20presupuesto">Escribir por WhatsApp</a>
+   <a class="btn btn-s" href="tel:+34640837806">Llamar al 640 83 78 06</a>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Manitas Home. Madrid y alrededores.</span><span>Instagram: KADSUP (enlace por verificar)</span><span>Aviso legal, privacidad y cookies</span></div></footer>
+<a class="flotante" href="https://wa.me/34640837806" aria-label="Contactar por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12Z"/></svg></a>
+</body>
+</html>

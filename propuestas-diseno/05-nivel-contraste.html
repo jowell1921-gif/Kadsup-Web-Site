@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta 5 · El taller · Manitas Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+:root{--grafito:#1C1F22;--rojo:#C8102E;--rojo-2:#A50D26;--zinc:#E1E5E4;--acero:#5F666B;--blanco:#FAFAF9;--linea:#CDD2D1}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-optical-sizing:auto;color:var(--grafito);background:var(--blanco);font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.muestra{background:var(--grafito);color:#fff;font-size:13px;text-align:center;padding:8px}
+.muestra a{color:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+
+/* Cabecera */
+header{border-bottom:1px solid var(--linea)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+.tornillo{width:22px;height:22px;border-radius:50%;border:2px solid var(--grafito);position:relative;flex:none}
+.tornillo::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;margin-top:-1px;background:var(--rojo);transform:rotate(-35deg)}
+.nav ul{display:flex;gap:30px;list-style:none;padding:0;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--rojo)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--grafito);transition:background .2s,color .2s,border-color .2s}
+.btn-r{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.btn-r:hover{background:var(--rojo-2);border-color:var(--rojo-2)}
+.btn-g:hover{background:var(--grafito);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Hero: frase configurable + tablero de herramientas */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:88px}
+h1{font-weight:750;font-variation-settings:"wdth" 80;font-size:clamp(54px,7vw,108px);line-height:.9;letter-spacing:-.035em}
+.sub{font-size:20px;color:var(--acero);max-width:28em;margin:26px 0 40px}
+.frase{border-top:2px solid var(--grafito);padding-top:26px}
+.frase label{display:block;font-size:15px;color:var(--acero);margin-bottom:6px}
+.frase .linea{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font-weight:600;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.02em;line-height:1.2}
+.selector{position:relative;display:inline-block;max-width:100%}
+.selector select{appearance:none;-webkit-appearance:none;font:inherit;color:var(--rojo);background:transparent;border:0;border-bottom:3px solid var(--rojo);padding:0 40px 2px 0;cursor:pointer;max-width:100%;border-radius:0}
+.selector::after{content:"";position:absolute;right:8px;top:50%;width:12px;height:12px;border-right:3px solid var(--rojo);border-bottom:3px solid var(--rojo);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+
+.tablero{position:relative}
+.tablero svg{width:100%;height:auto;display:block}
+.h .p{fill:var(--blanco);stroke:var(--grafito);stroke-width:2;stroke-linejoin:round;transition:fill .3s}
+.h .t{fill:none;stroke:var(--grafito);stroke-width:2;stroke-linecap:round}
+.h .fijo{fill:#fff;stroke:var(--grafito);stroke-width:2}
+.h{transition:transform .35s cubic-bezier(.3,1.3,.5,1),filter .35s;transform-box:fill-box;transform-origin:center}
+.h.on{transform:translateY(-8px);filter:drop-shadow(0 10px 6px rgba(28,31,34,.18))}
+.h.on .p{fill:var(--rojo)}
+.pie-tablero{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px;font-size:15px;color:var(--acero)}
+.pie-tablero strong{color:var(--grafito);font-weight:600}
+.pie-tablero a{color:var(--rojo);font-weight:600}
+
+section{padding:104px 0}
+h2{font-weight:700;font-variation-settings:"wdth" 85;font-size:clamp(38px,4.6vw,66px);line-height:.98;letter-spacing:-.03em;max-width:14em}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:52px}
+.cab p{max-width:25em;color:var(--acero)}
+
+/* Servicios principales: tarjetas con etiqueta de taller */
+.principales{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.principal{text-decoration:none;display:flex;flex-direction:column}
+.principal .marco{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:3/4;background:var(--zinc)}
+.principal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.principal:hover img{transform:scale(1.03)}
+.etiqueta{position:absolute;left:14px;top:14px;background:var(--blanco);border:1.5px solid var(--grafito);border-radius:4px 12px 12px 4px;padding:8px 14px 8px 30px;font-weight:600;font-size:15px}
+.etiqueta::before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;border:1.5px solid var(--grafito);background:var(--zinc)}
+.principal h3{font-weight:650;font-size:24px;letter-spacing:-.02em;line-height:1.1;margin:18px 0 6px}
+.principal p{color:var(--acero);font-size:15px}
+.principal .ver{margin-top:12px;font-weight:600;font-size:15px;color:var(--rojo)}
+.principal:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* Servicios complementarios: organizador de cajones */
+.organizador{background:var(--zinc)}
+.cajones{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;padding:18px;background:var(--grafito);border-radius:14px}
+.cajon{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;background:var(--blanco);border-radius:8px;padding:26px 18px 22px;text-decoration:none;height:100%;box-shadow:inset 0 -6px 0 rgba(28,31,34,.06);transition:transform .25s,box-shadow .25s}
+.cajon .tarjetero{width:100%;border:1.5px solid var(--acero);border-radius:4px;padding:12px 10px;background:#fff;font-weight:650;font-size:17px;line-height:1.2;letter-spacing:-.01em;transition:border-color .25s}
+.cajon .tirador{width:56px;height:10px;border-radius:5px;border:2px solid var(--grafito);transition:background .25s,border-color .25s}
+.cajon p{font-size:14px;color:var(--acero)}
+.cajon:hover,.cajon:focus-visible{transform:translateY(6px);box-shadow:inset 0 -6px 0 rgba(28,31,34,.06),0 -6px 0 var(--rojo)}
+.cajon:hover .tarjetero{border-color:var(--rojo)}
+.cajon:hover .tirador{background:var(--rojo);border-color:var(--rojo)}
+
+/* Por qué elegirnos */
+.porque{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px}
+.ventajas{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+.ventajas li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.ventajas .tornillo{grid-row:span 2;margin-top:3px}
+.ventajas li:nth-child(2) .tornillo::after{transform:rotate(20deg)}
+.ventajas li:nth-child(3) .tornillo::after{transform:rotate(80deg)}
+.ventajas li:nth-child(4) .tornillo::after{transform:rotate(-60deg)}
+.ventajas li:nth-child(5) .tornillo::after{transform:rotate(5deg)}
+.ventajas li:nth-child(6) .tornillo::after{transform:rotate(50deg)}
+.ventajas h3{font-size:18px;font-weight:650}
+.ventajas p{color:var(--acero);font-size:15px}
+
+/* Cómo funciona: sobre una regla */
+/* Marcas de la regla: milímetros cada 12px y marcas largas cada 120px */
+.regla{height:44px;border:2px solid var(--grafito);border-radius:6px;background-color:#F3E9C9;
+ background-image:repeating-linear-gradient(90deg,var(--grafito) 0 1.5px,transparent 1.5px 12px),repeating-linear-gradient(90deg,var(--grafito) 0 2px,transparent 2px 120px);
+ background-size:100% 11px,100% 24px;background-repeat:no-repeat;background-position:10px 0,10px 0}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;counter-reset:p;margin-top:-44px}
+.pasos li{counter-increment:p;padding:0 32px 0 0}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rojo);color:#fff;font-weight:700;font-size:19px;margin:0 0 26px;position:relative;top:0}
+.pasos h3{font-size:22px;font-weight:650;letter-spacing:-.02em;margin-bottom:6px}
+.pasos p{color:var(--acero)}
+
+/* Preguntas */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px}
+details{border-top:1.5px solid var(--grafito);padding:22px 0}
+details:last-child{border-bottom:1.5px solid var(--grafito)}
+summary{cursor:pointer;font-weight:600;font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary .tornillo{transition:transform .3s}
+details[open] summary .tornillo{transform:rotate(90deg)}
+details p{color:var(--acero);margin-top:10px;max-width:36em}
+
+/* CTA final */
+.final{background:var(--grafito);color:#fff;border-radius:16px;padding:72px;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+.final p{color:#B9BEC1;font-size:19px;margin-top:18px;max-width:26em}
+.final .acciones{flex-direction:column;margin:0}
+.final .btn-g{border-color:#fff;color:#fff}
+.final .btn-g:hover{background:#fff;color:var(--grafito)}
+footer{padding:40px 0;font-size:14px;color:var(--acero);border-top:1px solid var(--linea)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.flotante{display:none}
+
+@media (max-width:1040px){.principales,.cajones{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+ .nav ul,.nav .btn{display:none}
+ .hero,.porque,.faq,.final{grid-template-columns:1fr}
+ .hero{padding-top:40px;padding-bottom:64px;gap:40px}
+ .ventajas,.pasos{grid-template-columns:1fr}
+ .pasos{margin-top:28px;gap:28px}
+ .cab{flex-direction:column;align-items:start}
+ .final{padding:40px 26px}
+ section{padding:72px 0}
+ .flotante{display:flex;position:fixed;right:16px;bottom:16px;padding:14px 20px;border-radius:10px;background:var(--rojo);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 16px rgba(200,16,46,.3)}
+}
+@media (max-width:520px){.principales,.cajones{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.h.on{transform:none}}
+img.foto{display:block;width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<div class="muestra">Propuesta 5 de 5: El taller. Fotografías provisionales aportadas por el cliente. <a href="index.html">Ver todas las propuestas</a></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#"><span class="tornillo" aria-hidden="true"></span>Manitas Home</a>
+ <nav aria-label="Principal"><ul><li><a href="#servicios">Servicios</a></li><li><a href="#como">Cómo funciona</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
+ <a class="btn btn-r" href="https://wa.me/34640837806?text=Hola%2C%20quiero%20pedir%20presupuesto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12Z"/></svg>WhatsApp</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <h1>Tu hogar en buenas manos.</h1>
+  <p class="sub">Instalaciones, montajes y reparaciones profesionales. Soluciones para tu hogar en Madrid, con presupuesto sin compromiso.</p>
+  <form class="frase" onsubmit="return false">
+   <label for="servicio">Elige tu trabajo y te preparamos el mensaje</label>
+   <div class="linea">Necesito
+    <span class="selector"><select id="servicio">
+     <option value="tv">instalar un televisor</option>
+     <option value="termo">un termo eléctrico</option>
+     <option value="campana">montar una campana</option>
+     <option value="manitas">un manitas en casa</option>
+     <option value="tendedero">un tendedero exterior</option>
+     <option value="sellado">sellar el baño</option>
+     <option value="cortinas">colgar cortinas o cuadros</option>
+     <option value="lavadora">conectar la lavadora</option>
+     <option value="vitro">instalar placa u horno</option>
+     <option value="grifo">cambiar grifo o lavabo</option>
+     <option value="lampara">colgar una lámpara</option>
+     <option value="muebles">montar muebles</option>
+    </select></span>
+   </div>
+   <div class="acciones">
+    <a class="btn btn-r" id="wa" href="https://wa.me/34640837806?text=Hola%2C%20quiero%20pedir%20presupuesto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12Z"/></svg>Contactar por WhatsApp</a>
+    <a class="btn btn-g" href="#contacto">Solicitar presupuesto</a>
+   </div>
+  </form>
+ </div>
+
+ <figure class="tablero">
+  <svg viewBox="0 0 560 540" role="img" aria-labelledby="tablero-t">
+   <title id="tablero-t">Tablero de taller con nivel, taladro, llave, destornillador, cinta métrica y pistola de silicona</title>
+   <defs><pattern id="agujeros" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="2.6" fill="#C4CAC9"/></pattern></defs>
+   <rect width="560" height="540" rx="18" fill="#E1E5E4"/>
+   <rect width="560" height="540" rx="18" fill="url(#agujeros)"/>
+   <g class="h" data-h="nivel">
+    <rect class="p" x="60" y="52" width="440" height="50" rx="8"/>
+    <rect class="fijo" x="236" y="63" width="88" height="28" rx="14"/>
+    <circle cx="282" cy="77" r="8" fill="#1C1F22"/>
+    <path class="t" d="M100 62v30M460 62v30M226 70v14M334 70v14"/>
+   </g>
+   <g class="h" data-h="taladro">
+    <rect class="p" x="118" y="232" width="62" height="124" rx="12"/>
+    <rect class="p" x="96" y="352" width="112" height="40" rx="8"/>
+    <rect class="p" x="70" y="160" width="182" height="76" rx="20"/>
+    <rect class="p" x="250" y="178" width="34" height="40" rx="6"/>
+    <rect class="p" x="184" y="244" width="14" height="32" rx="5"/>
+    <path class="t" d="M284 198h46M96 186h40M96 204h40"/>
+   </g>
+   <g class="h" data-h="llave">
+    <rect class="p" x="366" y="224" width="30" height="176" rx="15"/>
+    <path class="p" d="M363 154 L363 184 L399 184 L399 154 A40 40 0 1 1 363 154 Z"/>
+    <circle class="t" cx="381" cy="380" r="6"/>
+   </g>
+   <g class="h" data-h="destornillador">
+    <rect class="p" x="446" y="150" width="44" height="120" rx="20"/>
+    <path class="t" d="M459 170v80M468 170v80M477 170v80"/>
+    <rect class="p" x="456" y="270" width="24" height="14" rx="3"/>
+    <rect class="p" x="463" y="284" width="10" height="98" rx="2"/>
+    <path class="p" d="M463 382h10l-2 14h-6z"/>
+   </g>
+   <g class="h" data-h="cinta">
+    <rect class="p" x="164" y="476" width="166" height="24" rx="3"/>
+    <path class="t" d="M184 476v8M204 476v13M224 476v8M244 476v13M264 476v8M284 476v13M304 476v8"/>
+    <rect class="p" x="326" y="470" width="9" height="36" rx="2"/>
+    <rect class="p" x="60" y="430" width="108" height="104" rx="26" transform="translate(0 -14)"/>
+    <circle class="fijo" cx="114" cy="468" r="26"/>
+    <circle cx="114" cy="468" r="6" fill="#1C1F22"/>
+   </g>
+   <g class="h" data-h="silicona">
+    <path class="t" d="M354 426v20M354 436h14"/>
+    <rect class="p" x="368" y="416" width="132" height="40" rx="8"/>
+    <path class="p" d="M500 424 L540 436 L500 448 Z"/>
+    <path class="p" d="M386 456h30l-6 58h-24z"/>
+    <path class="p" d="M424 456h13l-4 40h-11z"/>
+   </g>
+  </svg>
+  <figcaption class="pie-tablero"><span>Servicio: <strong id="nombre">Instalación de televisores</strong></span><a id="ver" href="#servicios">Ver qué incluye</a></figcaption>
+ </figure>
+</div>
+
+<section id="servicios" style="padding-top:24px"><div class="wrap">
+ <div class="cab"><h2>Los cuatro que más nos piden</h2><p>Cada servicio con lo que incluye y lo que no, explicado antes de empezar.</p></div>
+ <div class="principales">
+  <a class="principal" href="#"><div class="marco"><img class="foto" src="../image/tv_colgada1.jpeg" alt="Televisor instalado en un hueco de pared blanca" loading="lazy"><span class="etiqueta">Pared y soporte</span></div><h3>Instalación de televisores</h3><p>En ladrillo o pladur apto, con soporte compatible, nivelado y prueba de estabilidad.</p><span class="ver">Ver el servicio</span></a>
+  <a class="principal" href="#"><div class="marco"><img class="foto" src="../image/bomba_de_presion.jpeg" alt="Termo eléctrico instalado en la pared de un baño" loading="lazy"><span class="etiqueta">Nuevo o sustitución</span></div><h3>Termos eléctricos</h3><p>Instalación de un termo nuevo o cambio del tuyo, con las conexiones valoradas antes.</p><span class="ver">Ver el servicio</span></a>
+  <a class="principal" href="#"><div class="marco"><img class="foto" src="../image/campana_cocina.jpeg" alt="Campana extractora de acero sobre pared de mármol" loading="lazy"><span class="etiqueta">Cocina</span></div><h3>Campanas extractoras</h3><p>Montaje, fijación e integración de la campana en el espacio de tu cocina.</p><span class="ver">Ver el servicio</span></a>
+  <a class="principal" href="#"><div class="marco"><img class="foto" src="../image/manitas.jpeg" alt="Profesional montando un mueble con taladro" loading="lazy"><span class="etiqueta">Pequeños trabajos</span></div><h3>Manitas del hogar</h3><p>Grifos, cuadros, cortinas, muebles y pequeñas reparaciones. Cuéntanos el trabajo.</p><span class="ver">Ver el servicio</span></a>
+ </div>
+</div></section>
+
+<section class="organizador"><div class="wrap">
+ <div class="cab"><h2>Un cajón para cada trabajo</h2><p>Instalaciones sobre tomas y puntos de luz existentes, con el anclaje adecuado a cada pared.</p></div>
+ <ul class="cajones">
+  <li><a class="cajon" href="#"><span class="tarjetero">Tendederos exteriores</span><span class="tirador" aria-hidden="true"></span><p>Ventanas, terrazas, balcones y jardines.</p></a></li>
+  <li><a class="cajon" href="#"><span class="tarjetero">Sellado de baños</span><span class="tirador" aria-hidden="true"></span><p>Fuera la silicona vieja, sellado nuevo.</p></a></li>
+  <li><a class="cajon" href="#"><span class="tarjetero">Cortinas, estores y cuadros</span><span class="tirador" aria-hidden="true"></span><p>Fijación según peso y tipo de pared.</p></a></li>
+  <li><a class="cajon" href="#"><span class="tarjetero">Lavadoras y lavavajillas</span><span class="tirador" aria-hidden="true"></span><p>Conexión a tomas existentes y prueba de fugas.</p></a></li>
+  <li><a class="cajon" href="#"><span class="tarjetero">Vitrocerámicas y hornos</span><span class="tirador" aria-hidden="true"></span><p>Encastre y conexión a instalación existente.</p></a></li>
+  <li><a class="cajon" href="#"><span class="tarjetero">Fregaderos, lavabos y grifos</span><span class="tirador" aria-hidden="true"></span><p>Renueva cocina o baño sin hacer obra.</p></a></li>
+  <li><a class="cajon" href="#"><span class="tarjetero">Lámparas y ventiladores</span><span class="tirador" aria-hidden="true"></span><p>Sobre un punto de luz que ya tengas.</p></a></li>
+  <li><a class="cajon" href="#"><span class="tarjetero">Montaje de muebles</span><span class="tirador" aria-hidden="true"></span><p>Módulos, cabeceros, molduras y zócalos.</p></a></li>
+ </ul>
+</div></section>
+
+<section><div class="wrap porque">
+ <h2>Por qué elegirnos</h2>
+ <ul class="ventajas">
+  <li><span class="tornillo" aria-hidden="true"></span><h3>Atención profesional</h3><p>Hablas con quien hace el trabajo.</p></li>
+  <li><span class="tornillo" aria-hidden="true"></span><h3>Presupuesto sin compromiso</h3><p>Conoces el precio antes de decidir.</p></li>
+  <li><span class="tornillo" aria-hidden="true"></span><h3>Herramientas adecuadas</h3><p>Llevamos lo necesario a tu casa.</p></li>
+  <li><span class="tornillo" aria-hidden="true"></span><h3>Trabajos limpios y cuidados</h3><p>La zona queda recogida al terminar.</p></li>
+  <li><span class="tornillo" aria-hidden="true"></span><h3>Asesoramiento personalizado</h3><p>Soporte, anclaje y material correctos.</p></li>
+  <li><span class="tornillo" aria-hidden="true"></span><h3>Madrid y alrededores</h3><p>Vamos a tu domicilio.</p></li>
+ </ul>
+</div></section>
+
+<section id="como" style="padding-top:0"><div class="wrap">
+ <div class="cab"><h2>Cómo funciona</h2></div>
+ <div class="regla" aria-hidden="true"></div>
+ <ol class="pasos">
+  <li><h3>Cuéntanos qué necesitas</h3><p>Por WhatsApp, teléfono o formulario. Si puedes, envía fotos.</p></li>
+  <li><h3>Recibe tu presupuesto</h3><p>Gratis y sin compromiso, con lo que incluye el trabajo.</p></li>
+  <li><h3>Realizamos la instalación</h3><p>Concertamos el día y vamos a tu casa.</p></li>
+ </ol>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+ <h2>Preguntas frecuentes</h2>
+ <div>
+  <details open><summary>¿En qué zonas trabajáis?<span class="tornillo" aria-hidden="true"></span></summary><p>En Madrid capital y alrededores. Indícanos tu código postal y te confirmamos si llegamos.</p></details>
+  <details><summary>¿Realizáis instalaciones en pladur?<span class="tornillo" aria-hidden="true"></span></summary><p>Sí, siempre que la pared y su estructura sean aptas para el peso. Lo comprobamos antes de instalar.</p></details>
+  <details><summary>¿Qué trabajos eléctricos no están incluidos?<span class="tornillo" aria-hidden="true"></span></summary><p>No creamos puntos de luz nuevos, no desplazamos tomas, no modificamos cableado ni instalamos enchufes nuevos.</p></details>
+  <details><summary>¿Cómo puedo enviar fotografías del trabajo?<span class="tornillo" aria-hidden="true"></span></summary><p>Por WhatsApp al 640 83 78 06, o adjuntándolas en el formulario de presupuesto.</p></details>
+ </div>
+</div></section>
+
+<section id="contacto" style="padding-top:0"><div class="wrap">
+ <div class="final">
+  <div><h2>¿Qué necesitas instalar o reparar?</h2><p>Cuéntanos qué trabajo necesitas y te ofreceremos un presupuesto sin compromiso.</p></div>
+  <div class="acciones"><a class="btn btn-r" href="https://wa.me/34640837806?text=Hola%2C%20quiero%20pedir%20presupuesto">Escribir por WhatsApp</a><a class="btn btn-g" href="tel:+34640837806">Llamar al 640 83 78 06</a></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Manitas Home. Madrid y alrededores.</span><span>Instagram: KADSUP (enlace por verificar)</span><span>Aviso legal, privacidad y cookies</span></div></footer>
+<a class="flotante" href="https://wa.me/34640837806">WhatsApp</a>
+
+<script>
+// Cada opción: nombre del servicio para el mensaje y herramientas que se iluminan en el tablero
+const servicios = {
+  tv: ['Instalación de televisores', ['nivel', 'taladro']],
+  termo: ['Instalación de termos eléctricos', ['llave']],
+  campana: ['Instalación de campanas extractoras', ['taladro', 'nivel']],
+  manitas: ['Manitas del hogar', ['nivel', 'taladro', 'llave', 'destornillador', 'cinta', 'silicona']],
+  tendedero: ['Instalación de tendederos exteriores', ['taladro', 'cinta']],
+  sellado: ['Sellado de baños con silicona', ['silicona']],
+  cortinas: ['Cortinas, estores y cuadros', ['cinta', 'taladro']],
+  lavadora: ['Instalación de lavadoras y lavavajillas', ['llave', 'nivel']],
+  vitro: ['Vitrocerámicas, placas de inducción y hornos', ['destornillador']],
+  grifo: ['Fregaderos, lavabos y grifos', ['llave', 'silicona']],
+  lampara: ['Lámparas y ventiladores de techo', ['destornillador']],
+  muebles: ['Montaje de muebles', ['destornillador', 'nivel']]
+};
+const select = document.getElementById('servicio');
+const wa = document.getElementById('wa');
+const nombre = document.getElementById('nombre');
+function actualizar() {
+  const [titulo, herramientas] = servicios[select.value];
+  nombre.textContent = titulo;
+  wa.href = 'https://wa.me/34640837806?text=' + encodeURIComponent(`Hola, quiero pedir presupuesto para: ${titulo}.`);
+  document.querySelectorAll('.h').forEach(h => h.classList.toggle('on', herramientas.includes(h.dataset.h)));
+}
+select.addEventListener('change', actualizar);
+actualizar();
+</script>
+</body>
+</html>

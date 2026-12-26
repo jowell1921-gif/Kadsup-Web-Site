@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta 2 · Plano técnico · Manitas Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#14213D;--cobalto:#2B54D6;--papel:#F3F5F8;--linea:#CCD5E2;--suave:#5A6680;--blanco:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--tinta);background:var(--papel);font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalto);outline-offset:3px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.muestra{background:var(--tinta);color:#fff;font-size:13px;text-align:center;padding:8px}
+.muestra a{color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.cuadricula{background-image:linear-gradient(90deg,var(--papel) 42%,rgba(243,245,248,0) 62%),linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);background-size:100% 100%,40px 40px,40px 40px;background-position:0 0,-1px -1px,-1px -1px}
+header{background:var(--blanco);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.logo i{width:26px;height:26px;border:2px solid var(--cobalto);display:grid;place-items:center}
+.logo i::after{content:"";width:8px;height:8px;background:var(--cobalto)}
+.nav ul{display:flex;gap:28px;list-style:none;padding:0;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--cobalto)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:3px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--tinta);transition:background .15s,color .15s}
+.btn-p{background:var(--cobalto);border-color:var(--cobalto);color:#fff}
+.btn-p:hover{background:var(--tinta);border-color:var(--tinta)}
+.btn-s{background:var(--blanco)}
+.btn-s:hover{background:var(--tinta);color:#fff}
+.hero{padding:72px 0 88px;border-bottom:1px solid var(--linea)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+h1{font-weight:800;font-size:clamp(48px,6.4vw,92px);line-height:.95;letter-spacing:-.045em}
+.hero p{font-size:20px;color:var(--suave);max-width:28em;margin:28px 0 36px}
+.acciones{display:flex;gap:12px;flex-wrap:wrap}
+.lamina{background:var(--blanco);border:1px solid var(--tinta);padding:20px;position:relative}
+.lamina .pie{display:flex;justify-content:space-between;border-top:1px solid var(--linea);margin-top:16px;padding-top:12px;color:var(--suave)}
+.lamina svg{width:100%;height:auto;display:block}
+section{padding:96px 0}
+h2{font-weight:700;font-size:clamp(34px,3.8vw,52px);line-height:1.02;letter-spacing:-.035em;max-width:15em}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+.cab p{max-width:25em;color:var(--suave)}
+.fichas{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--tinta);background:var(--blanco)}
+.ficha{padding:0;border-right:1px solid var(--linea);display:flex;flex-direction:column;text-decoration:none}
+.ficha:last-child{border-right:0}
+.ficha .ph{aspect-ratio:4/3;border-bottom:1px solid var(--linea)}
+.ficha .c{padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ficha h3{font-size:21px;letter-spacing:-.02em;line-height:1.15}
+.ficha p{color:var(--suave);font-size:15px}
+.ficha ul{list-style:none;padding:0;font-size:14px;display:grid;gap:6px;margin-top:6px}
+.ficha li{display:flex;gap:8px}
+.ficha li::before{content:"";flex:none;width:12px;height:7px;border-left:2px solid var(--cobalto);border-bottom:2px solid var(--cobalto);transform:rotate(-45deg);margin-top:6px}
+.ficha .ver{margin-top:auto;padding-top:14px;font-weight:600;font-size:14px;color:var(--cobalto)}
+.ficha:hover h3{color:var(--cobalto)}
+.ph{background:var(--papel);background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);background-size:20px 20px;display:flex;align-items:flex-end;padding:14px;color:var(--suave);font-family:"IBM Plex Mono",monospace;font-size:12px}
+.otros{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea)}
+.otro{background:var(--blanco);padding:28px 24px;text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:190px}
+.otro svg{width:34px;height:34px;color:var(--cobalto)}
+.otro h3{font-size:18px;letter-spacing:-.01em;line-height:1.2;margin-top:auto}
+.otro p{font-size:14px;color:var(--suave)}
+.otro:hover{background:var(--tinta);color:#fff}
+.otro:hover p{color:#c3cbe0}
+.otro:hover svg{color:#fff}
+.banda{background:var(--tinta);color:#fff}
+.banda h2{color:#fff}
+.ventajas{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2c3a5c;list-style:none;padding:0}
+.ventajas li{padding:28px 28px 28px 0;border-bottom:1px solid #2c3a5c}
+.ventajas h3{font-size:19px;margin-bottom:6px}
+.ventajas p{color:#aeb8d1;font-size:15px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;padding:0;counter-reset:p}
+.pasos li{counter-increment:p;background:var(--blanco);border:1px solid var(--linea);padding:28px;position:relative}
+.pasos li::before{content:"Paso " counter(p);font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--cobalto);display:block;margin-bottom:28px}
+.pasos h3{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+.pasos p{color:var(--suave)}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{background:var(--blanco);border:1px solid var(--linea);margin-bottom:8px}
+summary{cursor:pointer;padding:20px 22px;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--cobalto);font-weight:400;font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 22px 22px;color:var(--suave);max-width:38em}
+.final{border:1px solid var(--tinta);background:var(--blanco);display:grid;grid-template-columns:1.3fr .7fr}
+.final>div{padding:56px}
+.final>div+div{border-left:1px solid var(--linea);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.final p{color:var(--suave);font-size:19px;margin-top:16px;max-width:26em}
+footer{padding:40px 0;font-size:14px;color:var(--suave);border-top:1px solid var(--linea)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.flotante{display:none}
+@media (max-width:1000px){.fichas{grid-template-columns:1fr 1fr}.ficha:nth-child(2){border-right:0}.ficha:nth-child(-n+2){border-bottom:1px solid var(--linea)}.otros{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+ .nav ul,.nav .btn{display:none}
+ .hero .wrap,.faq,.final{grid-template-columns:1fr}
+ .fichas,.otros,.ventajas,.pasos{grid-template-columns:1fr}
+ .ficha{border-right:0;border-bottom:1px solid var(--linea)}
+ .cab{flex-direction:column;align-items:start}
+ .final>div{padding:32px 24px}.final>div+div{border-left:0;border-top:1px solid var(--linea)}
+ section{padding:64px 0}
+ .flotante{display:flex;position:fixed;right:16px;bottom:16px;padding:14px 18px;background:var(--cobalto);color:#fff;font-weight:600;text-decoration:none;border-radius:3px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+img.foto{display:block;width:100%;height:100%;object-fit:cover;padding:0;background:none}
+.ficha img.foto{height:auto;aspect-ratio:4/3;flex:none}
+</style>
+</head>
+<body>
+<div class="muestra">Propuesta 2 de 5: Plano técnico. Fotografías provisionales aportadas por el cliente. <a href="index.html">Ver todas las propuestas</a></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#"><i></i>Manitas Home</a>
+ <nav aria-label="Principal"><ul><li><a href="#servicios">Servicios</a></li><li><a href="#como">Cómo funciona</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
+ <a class="btn btn-p" href="https://wa.me/34640837806?text=Hola%2C%20quiero%20pedir%20presupuesto">WhatsApp 640 83 78 06</a>
+</div></header>
+
+<main>
+<div class="hero cuadricula"><div class="wrap">
+ <div>
+  <h1>Tu hogar en buenas manos.</h1>
+  <p>Instalaciones, montajes y reparaciones profesionales. Soluciones para tu hogar en Madrid, con presupuesto sin compromiso.</p>
+  <div class="acciones">
+   <a class="btn btn-p" href="#contacto">Solicitar presupuesto</a>
+   <a class="btn btn-s" href="https://wa.me/34640837806?text=Hola%2C%20quiero%20pedir%20presupuesto">Contactar por WhatsApp</a>
+  </div>
+ </div>
+ <figure class="lamina" aria-label="Dibujo técnico de un televisor montado en pared">
+  <svg viewBox="0 0 520 310" fill="none" stroke="#14213D" stroke-width="1.5" font-family="IBM Plex Mono, monospace" font-size="12">
+   <g stroke="#CCD5E2"><path d="M0 300h520"/><path d="M40 0v300M480 0v300"/></g>
+   <rect x="110" y="70" width="300" height="172" rx="3" stroke-width="2.5"/>
+   <rect x="120" y="80" width="280" height="152" fill="#EEF2FB" stroke="none"/>
+   <path d="M230 150h60M260 120v60" stroke="#2B54D6" stroke-dasharray="4 4"/>
+   <circle cx="260" cy="150" r="4" fill="#2B54D6" stroke="none"/>
+   <g stroke="#2B54D6"><path d="M110 40v18M410 40v18M110 48h300"/><path d="M440 70h18M440 242h18M450 70v172"/></g>
+   <g fill="#2B54D6" stroke="none"><text x="232" y="38">a medida</text><text transform="translate(474 186) rotate(-90)">fijación</text></g>
+   <rect x="200" y="262" width="120" height="16" rx="8" stroke="#14213D"/>
+   <circle cx="260" cy="270" r="5" fill="#2B54D6" stroke="none"/>
+   <path d="M254 262v16M266 262v16" stroke="#14213D"/>
+   <g fill="#5A6680" stroke="none"><text x="196" y="298">nivel comprobado</text></g>
+  </svg>
+  <figcaption class="pie mono"><span>Pared de ladrillo o pladur apta</span><span>Lámina 01</span></figcaption>
+ </figure>
+</div></div>
+
+<section id="servicios"><div class="wrap">
+ <div class="cab"><h2>Servicios principales</h2><p>Lo que incluye cada trabajo, a la vista antes de pedir presupuesto.</p></div>
+ <div class="fichas">
+  <a class="ficha" href="#"><img class="ph foto" src="../image/tv_colgada1.jpeg" alt="Televisor instalado en un hueco de pared blanca" loading="lazy"><div class="c"><h3>Instalación de televisores</h3><ul><li>Evaluación de la pared</li><li>Soporte compatible con tu TV</li><li>Nivelado y prueba de estabilidad</li></ul><span class="ver">Ver qué incluye</span></div></a>
+  <a class="ficha" href="#"><img class="ph foto" src="../image/bomba_de_presion.jpeg" alt="Termo eléctrico instalado en la pared de un baño" loading="lazy"><div class="c"><h3>Termos eléctricos</h3><ul><li>Instalación de termo nuevo</li><li>Sustitución del existente</li><li>Conexiones valoradas antes</li></ul><span class="ver">Ver qué incluye</span></div></a>
+  <a class="ficha" href="#"><img class="ph foto" src="../image/campana_cocina.jpeg" alt="Campana extractora de acero sobre pared de mármol" loading="lazy"><div class="c"><h3>Campanas extractoras</h3><ul><li>Montaje del equipo</li><li>Fijación e integración</li><li>Comprobación final</li></ul><span class="ver">Ver qué incluye</span></div></a>
+  <a class="ficha" href="#"><img class="ph foto" src="../image/manitas.jpeg" alt="Profesional montando un mueble con taladro" loading="lazy"><div class="c"><h3>Manitas del hogar</h3><ul><li>Grifos, cuadros y espejos</li><li>Cortinas, estores y muebles</li><li>Pequeñas reparaciones</li></ul><span class="ver">Ver qué incluye</span></div></a>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="cab"><h2>Más instalaciones</h2><p>Trabajamos sobre tomas y puntos de luz existentes, con anclajes adecuados a cada pared.</p></div>
+ <div class="otros">
+  <a class="otro" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h26M6 8v16M26 8v16M6 14h20M6 20h20"/></svg><h3>Tendederos exteriores</h3><p>Ventanas, terrazas, balcones y jardines.</p></a>
+  <a class="otro" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18h24v4a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M8 18V7a3 3 0 0 1 6 0"/></svg><h3>Sellado de baños</h3><p>Silicona antigua fuera, sellado nuevo.</p></a>
+  <a class="otro" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="9" width="20" height="16"/><path d="M11 9l5-5 5 5"/></svg><h3>Cortinas, estores y cuadros</h3><p>Fijación según peso y pared.</p></a>
+  <a class="otro" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="4" width="20" height="24" rx="2"/><circle cx="16" cy="17" r="6"/><path d="M10 8h4"/></svg><h3>Lavadoras y lavavajillas</h3><p>Conexión a tomas existentes.</p></a>
+  <a class="otro" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="8" width="24" height="16" rx="1"/><circle cx="11" cy="16" r="3"/><circle cx="21" cy="16" r="3"/></svg><h3>Vitrocerámicas y hornos</h3><p>Encastre y comprobación.</p></a>
+  <a class="otro" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 28V12a6 6 0 0 1 12 0v2"/><path d="M22 14v4"/><path d="M4 28h24"/></svg><h3>Fregaderos, lavabos y grifos</h3><p>Renueva sin hacer reforma.</p></a>
+  <a class="otro" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 3v8M6 15l20 0M16 11a4 4 0 0 1 4 4H12a4 4 0 0 1 4-4Z"/><path d="M6 15c0 3 4 4 10 4s10-1 10-4"/></svg><h3>Lámparas y ventiladores</h3><p>Sobre un punto de luz existente.</p></a>
+  <a class="otro" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="6" width="22" height="18"/><path d="M5 15h22M14 10h4M14 19h4M8 24v3M24 24v3"/></svg><h3>Montaje de muebles</h3><p>Módulos, cabeceros y molduras.</p></a>
+ </div>
+</div></section>
+
+<section class="banda"><div class="wrap">
+ <div class="cab"><h2>Por qué elegirnos</h2></div>
+ <ul class="ventajas">
+  <li><h3>Atención profesional</h3><p>Trato directo con quien hace el trabajo.</p></li>
+  <li><h3>Presupuesto sin compromiso</h3><p>Sabes el precio antes de decidir.</p></li>
+  <li><h3>Herramientas adecuadas</h3><p>Llevamos lo necesario a tu casa.</p></li>
+  <li><h3>Trabajos limpios</h3><p>La zona queda recogida al terminar.</p></li>
+  <li><h3>Asesoramiento personalizado</h3><p>Soporte, anclaje y material correctos.</p></li>
+  <li><h3>Madrid y alrededores</h3><p>Servicio a domicilio.</p></li>
+ </ul>
+</div></section>
+
+<section id="como"><div class="wrap">
+ <div class="cab"><h2>Cómo funciona</h2></div>
+ <ol class="pasos">
+  <li><h3>Cuéntanos qué necesitas</h3><p>Escríbenos y, si puedes, adjunta fotos del espacio.</p></li>
+  <li><h3>Recibe tu presupuesto</h3><p>Sin compromiso y con lo que incluye.</p></li>
+  <li><h3>Instalamos</h3><p>Concertamos día y hacemos el trabajo.</p></li>
+ </ol>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+ <h2>Preguntas frecuentes</h2>
+ <div>
+  <details open><summary>¿Qué incluye la instalación de un televisor?</summary><p>Evaluamos la pared, comprobamos que el soporte es compatible con el tamaño y peso del televisor, lo fijamos, nivelamos y verificamos la estabilidad.</p></details>
+  <details><summary>¿Instaláis lavadoras sin modificar las tomas?</summary><p>Sí. Conectamos a las tomas de agua y desagüe que ya existan y sean adecuadas. No creamos ni desplazamos tomas.</p></details>
+  <details><summary>¿Cómo puedo enviar fotografías del trabajo?</summary><p>Por WhatsApp al 640 83 78 06, o adjuntándolas en el formulario de presupuesto.</p></details>
+ </div>
+</div></section>
+
+<section id="contacto" style="padding-top:0"><div class="wrap">
+ <div class="final">
+  <div><h2>¿Qué necesitas instalar o reparar?</h2><p>Cuéntanos qué trabajo necesitas y te ofreceremos un presupuesto sin compromiso.</p></div>
+  <div><a class="btn btn-p" href="https://wa.me/34640837806?text=Hola%2C%20quiero%20pedir%20presupuesto">Escribir por WhatsApp</a><a class="btn btn-s" href="tel:+34640837806">Llamar al 640 83 78 06</a></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Manitas Home. Madrid y alrededores.</span><span>Instagram: KADSUP (enlace por verificar)</span><span>Aviso legal, privacidad y cookies</span></div></footer>
+<a class="flotante" href="https://wa.me/34640837806">WhatsApp</a>
+</body>
+</html>
