@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { metadatosPagina } from '@/lib/seo/metadatos';
-import { AtSign, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { BotonWhatsApp } from '@/components/ui/BotonWhatsApp';
+import { CanalesContacto } from '@/components/ui/CanalesContacto';
 import { BloquePresupuesto } from '@/components/forms/BloquePresupuesto';
 import { Contenedor } from '@/components/ui/Seccion';
 import { negocio } from '@/config/negocio';
@@ -13,13 +13,14 @@ export const metadata: Metadata = metadatosPagina({
   ruta: '/contacto',
 });
 
+/** Tarjeta informativa con el mismo formato que los canales de contacto (icono arriba, texto debajo). */
 function Canal({ icono, titulo, children }: { icono: ReactNode; titulo: string; children: ReactNode }) {
   return (
-    <li className="flex gap-4 bg-white p-6 ring-1 ring-linea">
-      <span aria-hidden="true" className="flex size-11 flex-none items-center justify-center rounded-full bg-niebla text-kadsup">{icono}</span>
+    <li className="flex flex-col items-center justify-center gap-3 bg-white p-8 text-center">
+      <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-niebla text-kadsup">{icono}</span>
       <div>
-        <h2 className="font-semibold">{titulo}</h2>
-        <div className="mt-1 text-suave">{children}</div>
+        <h2 className="font-semibold text-noche">{titulo}</h2>
+        <div className="mt-1 text-[15px] text-suave">{children}</div>
       </div>
     </li>
   );
@@ -35,23 +36,8 @@ export default function Contacto() {
             <p className="mt-4 max-w-[32em] text-[19px] text-suave">Cuéntanos qué necesitas. Te respondemos con un presupuesto sin compromiso.</p>
           </div>
           <ul data-revelar-grupo className="mt-10 grid gap-px bg-linea ring-1 ring-linea sm:grid-cols-2 lg:grid-cols-4">
-            <Canal icono={<Phone className="size-5" />} titulo="Teléfono">
-              <a href={negocio.telefono.enlace} className="font-semibold text-kadsup hover:underline">{negocio.telefono.visible}</a>
-            </Canal>
-            <Canal icono={<MessageCircle className="size-5" />} titulo="WhatsApp">
-              <BotonWhatsApp variante="secundario" className="mt-2 !px-4 !py-2.5">Escribir</BotonWhatsApp>
-            </Canal>
-            <Canal icono={<AtSign className="size-5" />} titulo="Instagram">
-              {negocio.instagram.url ? (
-                <a href={negocio.instagram.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-kadsup hover:underline">
-                  {negocio.instagram.usuario}
-                  <span className="sr-only"> (se abre Instagram en otra pestaña)</span>
-                </a>
-              ) : (
-                negocio.instagram.usuario
-              )}
-            </Canal>
-            <Canal icono={<MapPin className="size-5" />} titulo="Zona de trabajo">
+            <CanalesContacto />
+            <Canal icono={<MapPin className="size-8" />} titulo="Zona de trabajo">
               {negocio.zona}. Vamos a tu domicilio.
             </Canal>
           </ul>

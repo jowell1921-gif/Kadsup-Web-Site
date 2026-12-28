@@ -39,6 +39,8 @@ export interface Servicio {
   rotulo?: string;
   /** Foto de tarjeta y cabecera. */
   imagen: Foto;
+  /** Foto de su tarjeta en "Los servicios que más nos piden" de la portada, si es distinta. */
+  fotoPortada?: Foto;
   /** Fotos adicionales de la página de detalle (con la principal suman al menos tres). */
   galeria: [Foto, Foto, ...Foto[]];
   /** Párrafos de explicación del servicio. */

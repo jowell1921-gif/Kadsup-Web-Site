@@ -2,36 +2,23 @@ import Link from 'next/link';
 import { negocio } from '@/config/negocio';
 import { Contenedor } from '@/components/ui/Seccion';
 import { servicios, rutaServicio } from '@/content/servicios';
-import { enlaceWhatsApp } from '@/lib/whatsapp';
-import { MOTIVO_WHATSAPP_PENDIENTE } from '@/components/ui/BotonWhatsApp';
+import { CanalesContacto } from '@/components/ui/CanalesContacto';
 import { Logo } from '@/components/ui/Logo';
 import { BotonPreferenciasCookies } from '@/components/legal/BotonPreferenciasCookies';
 
 export function Footer() {
-  const whatsapp = enlaceWhatsApp();
   return (
     <footer className="bg-noche text-white/80">
       <Contenedor className="grid gap-10 py-14 text-[15px] md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <Logo claro className="h-28" />
           <p className="mt-3 max-w-[22em]">{negocio.actividad} en {negocio.zona}.</p>
+          <ul aria-label="Contacto directo" className="mt-6 flex flex-wrap gap-6">
+            <CanalesContacto variante="pie" />
+          </ul>
           <p className="mt-5 flex flex-col gap-1">
-            {whatsapp ? (
-              <Link href={whatsapp} className="hover:text-white hover:underline">Escribir por WhatsApp</Link>
-            ) : (
-              <span>WhatsApp: {MOTIVO_WHATSAPP_PENDIENTE.toLowerCase()}</span>
-            )}
-            <Link href={negocio.telefono.enlace} className="hover:text-white hover:underline">Llamar al {negocio.telefono.visible}</Link>
             <Link href="/solicitar-presupuesto" className="hover:text-white hover:underline">Solicitar presupuesto</Link>
             <Link href="/contacto" className="hover:text-white hover:underline">Contacto</Link>
-            {negocio.instagram.url ? (
-              <a href={negocio.instagram.url} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
-                Instagram: {negocio.instagram.usuario}
-                <span className="sr-only"> (se abre en otra pestaña)</span>
-              </a>
-            ) : (
-              <span>Instagram: {negocio.instagram.usuario}</span>
-            )}
           </p>
         </div>
         <nav aria-label="Servicios">

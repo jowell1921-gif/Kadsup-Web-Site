@@ -1,18 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { Servicio } from '@/types/servicio';
+import type { Foto, Servicio } from '@/types/servicio';
 import { CabeceraSeccion, Contenedor } from '@/components/ui/Seccion';
 import { rutaServicio, serviciosPrincipales } from '@/content/servicios';
 
 /** Tarjeta de servicio principal: foto con rótulo de placa. */
-export function ServiceCard({ servicio }: { servicio: Servicio }) {
+export function ServiceCard({ servicio, foto = servicio.imagen }: { servicio: Servicio; foto?: Foto }) {
   return (
     <Link href={rutaServicio(servicio.slug)} className="group flex flex-col">
       <div className="relative aspect-[3/4] overflow-hidden rounded-[14px] bg-niebla">
-        {servicio.imagen && (
+        {foto && (
           <Image
-            src={servicio.imagen.src}
-            alt={servicio.imagen.alt}
+            src={foto.src}
+            alt={foto.alt}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -39,7 +39,7 @@ export function ServiciosPrincipales() {
         />
         <div data-revelar-grupo className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {serviciosPrincipales.map((s) => (
-            <ServiceCard key={s.slug} servicio={s} />
+            <ServiceCard key={s.slug} servicio={s} foto={s.fotoPortada} />
           ))}
         </div>
       </Contenedor>

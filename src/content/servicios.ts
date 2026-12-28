@@ -32,6 +32,7 @@ export const servicios: Servicio[] = [
     diseno: 'arco',
     rotulo: 'Pared y soporte',
     imagen: t.televisores[0],
+    fotoPortada: t.televisores[3],
     galeria: [t.televisores[1], t.televisores[2], ...t.televisores.slice(3)],
     introduccion: [
       'Colgar el televisor libera el mueble, despeja el salón y deja la pantalla a la altura correcta. Pero no todas las paredes ni todos los soportes valen para cualquier televisor: por eso empezamos comprobando la pared y el soporte antes de taladrar.',
@@ -161,9 +162,10 @@ export const servicios: Servicio[] = [
     diseno: 'arco',
     rotulo: 'Pequeños trabajos',
     imagen: { ...t.televisores[3], alt: 'Televisor y espejos decorativos colgados en la pared de un salón' },
+    fotoPortada: { ...t.iluminacion[0], alt: 'Habitación con tiras de luz LED instaladas en el techo' },
     galeria: [
       { ...t.fregaderosLavabos[1], alt: 'Grifo negro instalado en un fregadero de cocina' },
-      t.iluminacion[0],
+      t.televisores[6],
       t.tendederos[1],
     ],
     introduccion: [
