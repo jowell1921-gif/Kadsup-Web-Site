@@ -52,3 +52,14 @@
 - No usa cookies ni guarda nada en el navegador: no hace falta pedir consentimiento en el banner.
 - Para dar acceso al cliente: **Manage Account → Members → Invite** con un rol de solo lectura de analítica, o crea la cuenta de Cloudflare a su nombre.
 - Complementar con **Google Search Console** para ver las búsquedas de Google por las que llegan las visitas.
+
+## Pasar la cuenta del panel al cliente
+
+En el panel, **Cuenta** (`/admin/cuenta`) permite cambiar el correo y la contraseña de acceso:
+
+1. Entra con tu correo y abre **Cuenta**.
+2. En **Cambiar el correo**, escribe dos veces el correo del cliente y tu contraseña actual. El cambio es inmediato (no se envía correo de confirmación), así que revisa bien el correo antes de guardarlo.
+3. En **Cambiar la contraseña**, pon una contraseña nueva (mínimo 12 caracteres) y dásela al cliente por un canal seguro, o deja que la cambie él la primera vez que entre.
+
+El permiso de administrador va unido al usuario, no al correo, así que se conserva tras el cambio. Necesita `SUPABASE_SECRET_KEY` en el servidor.
+Si alguna vez nadie puede entrar (por ejemplo, por un correo mal escrito), se corrige desde Supabase → Authentication → Users.

@@ -9,11 +9,15 @@ import { Boton } from '@/components/ui/Boton';
 import { BotonWhatsApp } from '@/components/ui/BotonWhatsApp';
 import { Contenedor } from '@/components/ui/Seccion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { CarruselFotos } from '@/components/ui/CarruselFotos';
+import { fotosPorServicio } from '@/content/trabajos';
+import { fotosCarrusel } from '@/lib/carrusel';
 import { negocio } from '@/config/negocio';
 import { rutaPresupuesto, rutaServicio, serviciosRelacionados } from '@/content/servicios';
 import { mensajeServicio } from '@/lib/whatsapp';
 import { Resenas } from '@/components/sections/Resenas';
 import { resenasDeServicio } from '@/content/resenas';
+import type { ReactNode } from 'react';
 import type { Foto, Servicio } from '@/types/servicio';
 
 /** Migas de pan del servicio: visibles y, con los mismos pasos, como datos estructurados. */
@@ -49,6 +53,19 @@ export function AccionesServicio({ servicio, tono = 'claro', telefono = true }: 
         </Boton>
       )}
     </div>
+  );
+}
+
+/**
+ * Marco de cabecera del servicio: carrusel con todas las fotos de trabajos,
+ * empezando por las de este servicio.
+ */
+export function CarruselServicio({ servicio, sizes, className = '', controlesAbajo = false, children }: { servicio: Servicio; sizes: string; className?: string; controlesAbajo?: boolean; children?: ReactNode }) {
+  const fotos = fotosCarrusel([servicio.imagen, ...servicio.galeria, ...(fotosPorServicio[servicio.slug] ?? [])], servicio.slug);
+  return (
+    <CarruselFotos fotos={fotos} sizes={sizes} className={className} prioridad controlesAbajo={controlesAbajo} etiqueta={`Fotos de trabajos: ${servicio.nombre.toLowerCase()} y otros servicios`}>
+      {children}
+    </CarruselFotos>
   );
 }
 

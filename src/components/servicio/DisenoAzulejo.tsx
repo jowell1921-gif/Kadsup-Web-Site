@@ -5,7 +5,7 @@
  */
 import { Contenedor } from '@/components/ui/Seccion';
 import type { Servicio } from '@/types/servicio';
-import { AccionesServicio, CtaServicio, FotoMarco, ListaMarcada, Migas, PreguntasServicio, Relacionados } from './comunes';
+import { AccionesServicio, CarruselServicio, CtaServicio, FotoMarco, ListaMarcada, Migas, PreguntasServicio, Relacionados } from './comunes';
 
 export function DisenoAzulejo({ servicio }: { servicio: Servicio }) {
   return (
@@ -16,10 +16,10 @@ export function DisenoAzulejo({ servicio }: { servicio: Servicio }) {
         </Contenedor>
         {/* Foto grande a la derecha y placa enmarcada en azulejo montada encima, a la izquierda */}
         <Contenedor className="relative mt-6">
-          <FotoMarco
-            foto={servicio.imagen}
-            prioridad
+          <CarruselServicio
+            servicio={servicio}
             sizes="(min-width: 768px) 66vw, 100vw"
+            controlesAbajo
             className="arco ml-auto h-[46vh] min-h-[300px] rounded-2xl md:h-[70vh] md:max-h-[700px] md:w-[66%]"
           />
           <div className="relative -mt-20 md:absolute md:top-1/2 md:left-7 md:mt-0 md:w-[54%] md:-translate-y-[55%]">
@@ -54,7 +54,7 @@ export function DisenoAzulejo({ servicio }: { servicio: Servicio }) {
       <section aria-label="Fotos del servicio" className="pb-20">
         <Contenedor>
           <ul data-revelar-grupo className={`grid gap-4 ${servicio.galeria.length > 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-            {servicio.galeria.map((f) => (
+            {servicio.galeria.slice(0, 6).map((f) => (
               <li key={f.alt} className="azulejo azulejo-vivo rounded-2xl p-2">
                 <FotoMarco foto={f} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[4/5] rounded-[10px]" />
                 <p className="px-2 pt-2 pb-1 text-sm text-white/90">{f.alt}</p>

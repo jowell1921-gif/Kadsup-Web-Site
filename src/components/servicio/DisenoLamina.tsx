@@ -4,21 +4,22 @@
  * donde importa dejar claro qué entra y qué no.
  */
 import { Contenedor } from '@/components/ui/Seccion';
+import type { ReactNode } from 'react';
 import type { Foto, Servicio } from '@/types/servicio';
-import { AccionesServicio, CtaServicio, FotoMarco, ListaMarcada, Migas, PreguntasServicio, Relacionados } from './comunes';
+import { AccionesServicio, CarruselServicio, CtaServicio, FotoMarco, ListaMarcada, Migas, PreguntasServicio, Relacionados } from './comunes';
 
 /** Foto enmarcada como una lámina, con cotas que se dibujan al aparecer. */
-function FotoLamina({ foto, rotulo, prioridad = false, sizes, proporcion = 'aspect-[4/5]' }: { foto: Foto; rotulo: string; prioridad?: boolean; sizes: string; proporcion?: string }) {
+function FotoLamina({ foto, rotulo, prioridad = false, sizes, proporcion = 'aspect-[4/5]', marco, leyenda }: { foto?: Foto; rotulo: string; prioridad?: boolean; sizes: string; proporcion?: string; marco?: ReactNode; leyenda?: string }) {
   return (
     <figure data-revelar className="lamina border border-noche bg-white p-4 sm:p-5">
       <div className="relative pt-7 pr-7">
-        <FotoMarco foto={foto} prioridad={prioridad} sizes={sizes} className={proporcion} />
+        {marco ?? (foto && <FotoMarco foto={foto} prioridad={prioridad} sizes={sizes} className={proporcion} />)}
         {/* Cotas: horizontal arriba y vertical a la derecha (ver .cota-h y .cota-v en globals.css) */}
         <span aria-hidden="true" className="cota-h absolute top-2.5 right-7 left-0" />
         <span aria-hidden="true" className="cota-v absolute top-7 right-2.5 bottom-0" />
       </div>
       <figcaption className="mt-4 flex justify-between gap-4 border-t border-linea pt-3 text-[13px] text-suave">
-        <span>{foto.alt}</span>
+        <span>{leyenda ?? foto?.alt}</span>
         <span className="flex-none">{rotulo}</span>
       </figcaption>
     </figure>
@@ -52,7 +53,12 @@ export function DisenoLamina({ servicio }: { servicio: Servicio }) {
                 <AccionesServicio servicio={servicio} />
               </div>
             </div>
-            <FotoLamina foto={servicio.imagen} rotulo={servicio.nombreCorto} prioridad sizes="(min-width: 1024px) 38vw, 100vw" />
+            <FotoLamina
+              rotulo={servicio.nombreCorto}
+              sizes="(min-width: 1024px) 38vw, 100vw"
+              leyenda="Fotos de trabajos realizados"
+              marco={<CarruselServicio servicio={servicio} sizes="(min-width: 1024px) 38vw, 100vw" className="aspect-[4/5]" />}
+            />
           </div>
         </Contenedor>
       </section>
@@ -101,7 +107,7 @@ export function DisenoLamina({ servicio }: { servicio: Servicio }) {
         <Contenedor>
           <h2 id="detalles" data-revelar className="font-serif text-[clamp(30px,3.2vw,42px)] leading-tight text-kadsup">En imágenes</h2>
           <div className={`mt-8 grid gap-6 ${servicio.galeria.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
-            {servicio.galeria.map((f) => (
+            {servicio.galeria.slice(0, 6).map((f) => (
               <FotoLamina key={f.alt} foto={f} rotulo={servicio.nombreCorto} sizes="(min-width: 768px) 40vw, 100vw" proporcion="aspect-[4/3]" />
             ))}
           </div>

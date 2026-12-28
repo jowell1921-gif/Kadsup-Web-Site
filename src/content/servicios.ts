@@ -7,33 +7,7 @@
  * El orden del array es el del menú y el catálogo: principales, cocina y baño, montaje y decoración.
  */
 import type { CategoriaServicio, Servicio } from '@/types/servicio';
-import imgTelevisores from '@/assets/images/servicio-televisores.jpeg';
-import imgTermos from '@/assets/images/servicio-termos.jpeg';
-import imgCampanas from '@/assets/images/servicio-campanas.jpeg';
-import imgManitas from '@/assets/images/servicio-manitas.jpeg';
-import imgTendederos from '@/assets/images/servicio-tendederos.jpeg';
-import imgSellado from '@/assets/images/servicio-sellado.jpeg';
-import imgVitroceramicas from '@/assets/images/servicio-vitroceramicas.jpeg';
-import imgLavabos from '@/assets/images/servicio-lavabos.jpeg';
-import imgLamparas from '@/assets/images/servicio-lamparas.jpeg';
-import imgMuebles from '@/assets/images/servicio-muebles.jpeg';
-import fTvSalon from '@/assets/images/fotos/tv-pared-salon.jpeg';
-import fTvGiratorio from '@/assets/images/fotos/tv-soporte-giratorio.jpeg';
-import fTvGrande from '@/assets/images/fotos/tv-gran-formato.jpeg';
-import fTermoBano from '@/assets/images/fotos/termo-bano.jpeg';
-import fCampanaLuz from '@/assets/images/fotos/campana-luz.jpeg';
-import fCampanaMuebles from '@/assets/images/fotos/campana-muebles.jpeg';
-import fCampanaIsla from '@/assets/images/fotos/campana-isla.jpeg';
-import fCocinaTomas from '@/assets/images/fotos/cocina-tomas.jpeg';
-import fManitasMontaje from '@/assets/images/fotos/manitas-montaje.jpeg';
-import fBanoEspejo from '@/assets/images/fotos/bano-espejo.jpeg';
-import fLavaboMadera from '@/assets/images/fotos/lavabo-madera.jpeg';
-import fCocina from '@/assets/images/fotos/cocina-completa.jpeg';
-import fPlacaInduccion from '@/assets/images/fotos/placa-induccion.jpeg';
-import fLamparaAro from '@/assets/images/fotos/lampara-aro.jpeg';
-import fLamparaPanel from '@/assets/images/fotos/lampara-panel.jpeg';
-import fSalonPanelado from '@/assets/images/fotos/salon-panelado.jpeg';
-import fSalonCuadro from '@/assets/images/fotos/salon-cuadro.jpeg';
+import { trabajos as t } from '@/content/trabajos';
 
 /** Pasos comunes al principio y al final de cualquier trabajo (sección "Cómo funciona"). */
 const pasoContar = { titulo: 'Nos cuentas el trabajo', texto: 'Por teléfono, WhatsApp o el formulario. Si puedes, envía fotos del sitio y del equipo.' };
@@ -57,12 +31,8 @@ export const servicios: Servicio[] = [
     categoria: 'principales',
     diseno: 'arco',
     rotulo: 'Pared y soporte',
-    imagen: { src: imgTelevisores, alt: 'Televisor grande fijado a la pared de un salón' },
-    galeria: [
-      { src: fTvSalon, alt: 'Televisor colgado en pared con la pantalla encendida' },
-      { src: fTvGiratorio, alt: 'Televisor en soporte de pared inclinado sobre una pared lisa' },
-      { src: fTvGrande, alt: 'Televisor de gran formato fijado a la pared de una sala amplia' },
-    ],
+    imagen: t.televisores[0],
+    galeria: [t.televisores[1], t.televisores[2], ...t.televisores.slice(3)],
     introduccion: [
       'Colgar el televisor libera el mueble, despeja el salón y deja la pantalla a la altura correcta. Pero no todas las paredes ni todos los soportes valen para cualquier televisor: por eso empezamos comprobando la pared y el soporte antes de taladrar.',
       'Trabajamos en paredes de ladrillo y de pladur, siempre que la superficie y su estructura sean aptas para soportar el peso. Si aún no tienes soporte, te asesoramos para elegir uno compatible con el tamaño y el peso de tu televisor, y también podemos proporcionártelo.',
@@ -109,11 +79,8 @@ export const servicios: Servicio[] = [
     categoria: 'principales',
     diseno: 'lamina',
     rotulo: 'Nuevo o sustitución',
-    imagen: { src: imgTermos, alt: 'Termo eléctrico instalado en una pared alicatada' },
-    galeria: [
-      { src: fTermoBano, alt: 'Termo eléctrico blanco colgado en la pared de un baño' },
-      { src: imgTermos, alt: 'Conexiones de agua en la parte inferior de un termo eléctrico', encuadre: '50% 92%' },
-    ],
+    imagen: t.termos[0],
+    galeria: [t.termos[1], t.termos[2], ...t.termos.slice(3)],
     introduccion: [
       'El termo es de esos equipos en los que solo pensamos cuando falla. Si necesitas instalar uno nuevo o sustituir el que tienes, nos encargamos de la instalación para que vuelvas a tener agua caliente.',
       'Cada vivienda es distinta: la ubicación, las conexiones existentes y el estado de la instalación cambian de una casa a otra. Por eso valoramos todo antes y te decimos con claridad si hace falta algún trabajo adicional. No damos por incluidas modificaciones de fontanería, electricidad o albañilería que no estén confirmadas.',
@@ -151,12 +118,8 @@ export const servicios: Servicio[] = [
     categoria: 'principales',
     diseno: 'azulejo',
     rotulo: 'Cocina',
-    imagen: { src: imgCampanas, alt: 'Campana extractora de acero en una cocina con azulejo blanco' },
-    galeria: [
-      { src: fCampanaLuz, alt: 'Campana de acero con la iluminación encendida sobre la placa' },
-      { src: fCampanaMuebles, alt: 'Campana extractora integrada entre muebles de cocina' },
-      { src: fCampanaIsla, alt: 'Campana de cristal y acero colgada en una cocina' },
-    ],
+    imagen: t.campanas[0],
+    galeria: [t.campanas[1], t.campanas[2], ...t.campanas.slice(3)],
     introduccion: [
       'Una campana bien montada se nota cada día: queda recta, firme y encajada en tu cocina. Nos ocupamos del montaje del equipo, de su fijación en la ubicación correspondiente y de integrarla en el espacio disponible.',
       'Trabajamos con lo que ya existe en tu cocina. No hacemos modificaciones de conductos, obras ni instalaciones eléctricas nuevas, así que si tu caso lo necesita te lo diremos antes de empezar.',
@@ -197,11 +160,11 @@ export const servicios: Servicio[] = [
     categoria: 'principales',
     diseno: 'arco',
     rotulo: 'Pequeños trabajos',
-    imagen: { src: imgManitas, alt: 'Profesional trabajando en un baño con su cinturón de herramientas' },
+    imagen: { ...t.televisores[3], alt: 'Televisor y espejos decorativos colgados en la pared de un salón' },
     galeria: [
-      { src: fManitasMontaje, alt: 'Profesional montando un mueble blanco con un taladro atornillador' },
-      { src: fTvGiratorio, alt: 'Soporte de televisión fijado a la pared' },
-      { src: fLavaboMadera, alt: 'Lavabo con grifo negro sobre un mueble de madera' },
+      { ...t.fregaderosLavabos[1], alt: 'Grifo negro instalado en un fregadero de cocina' },
+      t.iluminacion[0],
+      t.tendederos[1],
     ],
     introduccion: [
       'Esa lista de pequeños arreglos que se va quedando para otro día: el grifo que gotea, el cuadro que sigue en el suelo, la cortina sin colgar o el mueble a medio montar. Un manitas con las herramientas adecuadas lo resuelve en una visita.',
@@ -251,11 +214,8 @@ export const servicios: Servicio[] = [
     principal: false,
     categoria: 'cocina-bano',
     diseno: 'lamina',
-    imagen: { src: imgVitroceramicas, alt: 'Placa vitrocerámica encastrada en una encimera' },
-    galeria: [
-      { src: fPlacaInduccion, alt: 'Placa de inducción en una encimera con una cacerola' },
-      { src: fCocina, alt: 'Cocina con placa encastrada en la encimera' },
-    ],
+    imagen: t.placas[0],
+    galeria: [t.placas[1], t.placas[2]],
     introduccion: [
       'Cambiar la vitrocerámica, pasar a una placa de inducción o sustituir el horno es una forma rápida de renovar la cocina. Retiramos el equipo anterior, colocamos el nuevo en su hueco y lo dejamos fijado e integrado.',
       'La conexión se hace a una instalación eléctrica existente y adecuada, conforme a la normativa y por personal con la habilitación que corresponda. No incluimos modificaciones de la instalación eléctrica ni trabajos de obra no confirmados.',
@@ -295,12 +255,8 @@ export const servicios: Servicio[] = [
     principal: false,
     categoria: 'cocina-bano',
     diseno: 'arco',
-    imagen: { src: imgLavabos, alt: 'Lavabo de sobre encimera con grifo alto y espejo iluminado' },
-    galeria: [
-      { src: fLavaboMadera, alt: 'Lavabo blanco con grifo negro sobre mueble de madera' },
-      { src: fBanoEspejo, alt: 'Lavabo de sobre encimera bajo un espejo con luz' },
-      { src: fCocina, alt: 'Fregadero de acero en una cocina con encimera roja', encuadre: '45% 70%' },
-    ],
+    imagen: t.fregaderosLavabos[0],
+    galeria: [t.fregaderosLavabos[1], t.fregaderosLavabos[2], t.fregaderosLavabos[3]],
     introduccion: [
       'No hace falta una reforma para que la cocina o el baño cambien de aspecto. Sustituir el grifo, el fregadero o el lavabo mejora la estética y la funcionalidad del espacio con un trabajo pequeño.',
       'Instalamos y sustituimos grifos de cocina y de baño, fregaderos y lavabos. No ofrecemos reformas integrales ni modificaciones de instalaciones que no estén confirmadas.',
@@ -335,10 +291,10 @@ export const servicios: Servicio[] = [
     categoria: 'cocina-bano',
     diseno: 'lamina',
     // No hay fotos de lavadoras: se usan fotos de cocina descritas tal cual, sin presentarlas como el servicio
-    imagen: { src: fCocinaTomas, alt: 'Cocina con tuberías de agua a la vista bajo la encimera' },
+    imagen: { ...t.termos[1], alt: 'Lavadero con un termo eléctrico instalado en la pared' },
     galeria: [
-      { src: fCocina, alt: 'Cocina con muebles blancos y encimera roja' },
-      { src: fCocinaTomas, alt: 'Detalle de una tubería y una toma junto a la pared de la cocina', encuadre: '50% 85%' },
+      { ...t.termos[3], alt: 'Conexiones de agua en una pared alicatada' },
+      { ...t.fregaderosLavabos[1], alt: 'Cocina con fregadero y encimera de madera' },
     ],
     introduccion: [
       'Una lavadora o un lavavajillas mal conectados pueden perder agua o moverse al centrifugar. Conectamos la entrada de agua y el desagüe, nivelamos el equipo, lo probamos y comprobamos que no hay fugas.',
@@ -380,10 +336,10 @@ export const servicios: Servicio[] = [
     principal: false,
     categoria: 'cocina-bano',
     diseno: 'azulejo',
-    imagen: { src: imgSellado, alt: 'Profesional aplicando silicona en el borde de una bañera' },
+    imagen: { ...t.fregaderosLavabos[2], alt: 'Lavabo encastrado en una encimera oscura, con sus juntas a la vista' },
     galeria: [
-      { src: imgManitas, alt: 'Profesional sellando una bañera con pistola de silicona y varios selladores' },
-      { src: fBanoEspejo, alt: 'Lavabo sobre encimera, una de las superficies que se pueden sellar' },
+      { ...t.fregaderosLavabos[3], alt: 'Lavabo de sobre encimera en un mueble de madera' },
+      { ...t.fregaderosLavabos[0], alt: 'Lavabo de piedra sobre la encimera de un mueble de baño' },
     ],
     introduccion: [
       'Las juntas de silicona ennegrecidas o despegadas afean el baño y dejan pasar el agua. No basta con poner silicona encima: retiramos por completo la antigua, limpiamos, desinfectamos y preparamos la superficie, y aplicamos un sellado nuevo con acabado profesional.',
@@ -430,11 +386,11 @@ export const servicios: Servicio[] = [
     principal: false,
     categoria: 'montaje-decoracion',
     diseno: 'azulejo',
-    imagen: { src: imgMuebles, alt: 'Cabecero de listones de madera con mesitas suspendidas' },
+    imagen: { ...t.iluminacion[0], alt: 'Habitación juvenil con litera y estanterías montadas' },
     galeria: [
-      { src: fManitasMontaje, alt: 'Profesional montando un mueble con un taladro atornillador' },
-      { src: fSalonPanelado, alt: 'Salón con pared panelada en listones oscuros' },
-      { src: fSalonCuadro, alt: 'Salón con panel de listones y un cuadro sobre el sofá' },
+      { ...t.fregaderosLavabos[0], alt: 'Mueble de baño con cajones y lavabo de piedra' },
+      { ...t.fregaderosLavabos[3], alt: 'Mueble de baño de madera con lavabo de sobre encimera' },
+      { ...t.televisores[0], alt: 'Pared revestida con listones decorativos de madera' },
     ],
     introduccion: [
       'Montar un mueble lleva tiempo, herramientas y paciencia con las instrucciones. Nos encargamos del montaje de muebles y módulos, cabeceros de cama, molduras, marcos decorativos y zócalos.',
@@ -477,11 +433,11 @@ export const servicios: Servicio[] = [
     principal: false,
     categoria: 'montaje-decoracion',
     diseno: 'arco',
-    imagen: { src: fSalonCuadro, alt: 'Cuadro colgado en la pared sobre un sofá' },
+    imagen: { ...t.televisores[3], alt: 'Espejos decorativos colgados en la pared de un salón' },
     galeria: [
-      { src: fLamparaAro, alt: 'Salón con cortinas claras en la ventana', encuadre: '80% 50%' },
-      { src: fBanoEspejo, alt: 'Espejo con luz fijado en la pared sobre un lavabo' },
-      { src: fSalonPanelado, alt: 'Salón amplio con ventanales y pared decorada' },
+      { ...t.televisores[0], alt: 'Salón con cortina en la ventana y pared de listones' },
+      { ...t.iluminacion[0], alt: 'Habitación con un rótulo luminoso y elementos decorativos en la pared' },
+      { ...t.fregaderosLavabos[3], alt: 'Espejo iluminado fijado en la pared de un baño' },
     ],
     introduccion: [
       'Un cuadro torcido, una barra de cortina que cede o un espejo que no está bien sujeto suelen tener la misma causa: un anclaje que no era el adecuado. Elegimos la fijación según el peso del objeto y la composición de la pared.',
@@ -522,10 +478,10 @@ export const servicios: Servicio[] = [
     principal: false,
     categoria: 'montaje-decoracion',
     diseno: 'lamina',
-    imagen: { src: imgLamparas, alt: 'Lámpara colgante circular en un salón luminoso' },
+    imagen: t.iluminacion[0],
     galeria: [
-      { src: fLamparaAro, alt: 'Plafón circular de techo en un salón' },
-      { src: fLamparaPanel, alt: 'Panel de luz cuadrado en el techo de un despacho' },
+      { ...t.iluminacion[0], alt: 'Detalle de las tiras de luz LED del techo', encuadre: '50% 8%' },
+      { ...t.iluminacion[0], alt: 'Luces LED de pared junto a un rótulo luminoso', encuadre: '85% 35%' },
     ],
     introduccion: [
       'Cambiar una lámpara o poner un ventilador de techo transforma una habitación. Desmontamos la luminaria anterior cuando corresponde, montamos el nuevo equipo, lo fijamos a una superficie apta, lo conectamos al punto existente y comprobamos que funciona.',
@@ -573,10 +529,10 @@ export const servicios: Servicio[] = [
     principal: false,
     categoria: 'montaje-decoracion',
     diseno: 'azulejo',
-    imagen: { src: imgTendederos, alt: 'Tendedero extensible fijado a una pared exterior' },
+    imagen: t.tendederos[0],
     galeria: [
-      { src: imgTendederos, alt: 'Brazos plegables de un tendedero de pared', encuadre: '30% 50%' },
-      { src: imgTendederos, alt: 'Detalle de las varillas de un tendedero extensible', encuadre: '75% 50%' },
+      t.tendederos[1],
+      { ...t.tendederos[0], alt: 'Detalle de los soportes del tendedero fijados a la fachada', encuadre: '85% 70%' },
     ],
     introduccion: [
       'Un tendedero exterior aprovecha la ventana, la terraza, el balcón o el jardín para secar la ropa al aire, sin ocupar espacio dentro de casa.',

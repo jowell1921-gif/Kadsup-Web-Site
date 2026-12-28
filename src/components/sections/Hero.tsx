@@ -1,5 +1,6 @@
-import Image from 'next/image';
-import heroCocina from '@/assets/images/hero-cocina.jpeg';
+import { CarruselFotos } from '@/components/ui/CarruselFotos';
+import { trabajos } from '@/content/trabajos';
+import { fotosCarrusel } from '@/lib/carrusel';
 import { Boton } from '@/components/ui/Boton';
 import { BotonWhatsApp } from '@/components/ui/BotonWhatsApp';
 import { Contenedor } from '@/components/ui/Seccion';
@@ -7,6 +8,7 @@ import { negocio } from '@/config/negocio';
 
 /** Placa de calle madrileña con el titular + foto en arco. */
 export function Hero() {
+  const fotos = fotosCarrusel([trabajos.campanas[0], trabajos.televisores[0], trabajos.termos[0]], 'portada');
   return (
     <section aria-labelledby="hero-titulo" className="pt-6 pb-20 md:pt-12 md:pb-24">
       <Contenedor className="grid items-center gap-10 md:grid-cols-[1.1fr_.9fr] md:gap-14">
@@ -26,18 +28,13 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Marco en arco (de la propuesta 1) */}
-        <div className="arco relative aspect-square overflow-hidden rounded-[320px_320px_14px_14px] md:aspect-[4/5]">
-          <Image
-            src={heroCocina}
-            alt="Cocina con campana extractora de acero y azulejo blanco"
-            fill
-            priority
-            sizes="(min-width: 768px) 45vw, 100vw"
-            className="object-cover"
-            placeholder="blur"
-          />
-        </div>
+        {/* Marco en arco (de la propuesta 1) con todas las fotos de trabajos */}
+        <CarruselFotos
+          fotos={fotos}
+          prioridad
+          sizes="(min-width: 768px) 45vw, 100vw"
+          className="arco aspect-square rounded-[320px_320px_14px_14px] md:aspect-[4/5]"
+        />
       </Contenedor>
     </section>
   );

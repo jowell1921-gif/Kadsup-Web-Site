@@ -13,5 +13,5 @@ export async function exigirAdministrador() {
   const { data: esAdmin, error } = await supabase.rpc('es_administrador');
   if (error || esAdmin !== true) redirect('/admin/entrar?error=sin-permiso');
 
-  return { supabase, correo: data.user.email ?? '' };
+  return { supabase, usuarioId: data.user.id, correo: data.user.email ?? '' };
 }

@@ -264,6 +264,11 @@
   .arco img {
     animation: descubrir 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
+  /* Cuando el carrusel ya ha pasado de foto, las siguientes entran deslizándose, sin el descubrimiento */
+  .arco[data-movido] img,
+  .arco [data-movido] img {
+    animation: none;
+  }
 
   /* Portada: entrada escalonada solo con CSS, sin esperar al JavaScript */
   .entrada > * {
@@ -475,3 +480,15 @@
 .carrusel::-webkit-scrollbar {
   display: none;
 }
+
+/* Carrusel de cabecera (CarruselFotos.tsx): la foto nueva entra por un lado y la anterior sale por el otro */
+@media (prefers-reduced-motion: no-preference) {
+  .diapo-entrar-der { animation: diapo-entrar-der 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .diapo-entrar-izq { animation: diapo-entrar-izq 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .diapo-salir-izq { animation: diapo-salir-izq 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .diapo-salir-der { animation: diapo-salir-der 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+}
+@keyframes diapo-entrar-der { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes diapo-entrar-izq { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes diapo-salir-izq { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes diapo-salir-der { from { transform: translateX(0); } to { transform: translateX(100%); } }

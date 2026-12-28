@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChartNoAxesColumn, ExternalLink, Inbox, LogOut } from 'lucide-react';
+import { ChartNoAxesColumn, ExternalLink, Inbox, LogOut, UserCog } from 'lucide-react';
 import { cerrarSesion } from '@/app/admin/acciones';
 import { Contenedor } from '@/components/ui/Seccion';
 
@@ -24,6 +24,9 @@ export function CabeceraPanel({ correo }: { correo: string }) {
             <ExternalLink className="size-3.5 text-suave" aria-hidden="true" />
             <span className="sr-only">(se abre Cloudflare en otra pestaña)</span>
           </a>
+          <Link href="/admin/cuenta" className={enlace}>
+            <UserCog className="size-4" aria-hidden="true" /> Cuenta
+          </Link>
           <Link href="/" className={enlace}>
             Ver la web
           </Link>

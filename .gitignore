@@ -45,3 +45,6 @@ next-env.d.ts
 # documentación interna de trabajo (no se publica)
 CLAUDE.md
 AGENTS.md
+
+# Fotos de ambientación hechas con IA (ya no se usan en la web; se conservan solo en local)
+/image/

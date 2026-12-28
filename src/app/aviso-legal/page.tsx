@@ -56,8 +56,8 @@ export default function AvisoLegal() {
         adecuados, como se explica en cada servicio.
       </p>
       <p>
-        Las imágenes de la web se han creado con inteligencia artificial con fines ilustrativos y no corresponden a trabajos
-        realizados por {negocio.nombre}.
+        Las fotografías de la web son de trabajos reales realizados por {negocio.nombre}. En las fichas de los servicios que todavía no tienen fotos
+        propias se muestran fotos de otros trabajos relacionados. Las marcas de los aparatos que aparecen en las fotos pertenecen a sus fabricantes.
       </p>
       <Revisar>condiciones de garantía de los trabajos, que debe facilitar el titular si se quieren publicar.</Revisar>
 
@@ -78,8 +78,8 @@ export default function AvisoLegal() {
         titulares y se citan solo para describir los materiales que se usan, sin que exista relación comercial con ellos.
       </p>
       <Revisar>
-        cuando el cliente envíe fotografías reales de sus trabajos, sustituir las imágenes generadas con IA y actualizar este
-        párrafo. Confirmar también la autoría o licencia del logotipo.
+        confirmar que las personas propietarias de las viviendas fotografiadas han autorizado publicar las fotos, y la autoría o licencia del
+        logotipo.
       </Revisar>
 
       <h2>7. Responsabilidad y enlaces</h2>

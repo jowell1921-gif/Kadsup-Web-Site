@@ -4,10 +4,11 @@
  */
 import { Contenedor } from '@/components/ui/Seccion';
 import type { Servicio } from '@/types/servicio';
-import { AccionesServicio, CtaServicio, FotoMarco, ListaMarcada, Migas, PreguntasServicio, Relacionados } from './comunes';
+import { AccionesServicio, CarruselServicio, CtaServicio, FotoMarco, ListaMarcada, Migas, PreguntasServicio, Relacionados } from './comunes';
 
 export function DisenoArco({ servicio }: { servicio: Servicio }) {
-  const [primera, ...resto] = servicio.galeria;
+  // El mosaico muestra tres fotos; el resto de fotos del servicio pasan en el carrusel de cabecera
+  const [primera, ...resto] = servicio.galeria.slice(0, 3);
   return (
     <>
       <section className="pt-6 pb-20">
@@ -22,10 +23,11 @@ export function DisenoArco({ servicio }: { servicio: Servicio }) {
               </div>
             </div>
             <div className="arco relative">
-              <FotoMarco foto={servicio.imagen} prioridad sizes="(min-width: 768px) 42vw, 100vw" className="aspect-[4/5] rounded-[320px_320px_14px_14px]" />
-              {servicio.rotulo && (
-                <span className="absolute bottom-5 left-5 rounded-full bg-cal px-4 py-2 text-sm font-semibold text-noche">{servicio.rotulo}</span>
-              )}
+              <CarruselServicio servicio={servicio} sizes="(min-width: 768px) 42vw, 100vw" className="aspect-[4/5] rounded-[320px_320px_14px_14px]">
+                {servicio.rotulo && (
+                  <span className="pointer-events-none absolute bottom-5 left-5 z-10 rounded-full bg-cal px-4 py-2 text-sm font-semibold text-noche">{servicio.rotulo}</span>
+                )}
+              </CarruselServicio>
             </div>
           </div>
         </Contenedor>
