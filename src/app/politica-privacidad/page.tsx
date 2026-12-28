@@ -51,6 +51,10 @@ export default function PoliticaPrivacidad() {
       <ul>
         <li>Datos: nombre, teléfono, correo electrónico (opcional), código postal, servicio que necesitas, descripción del trabajo y, si las envías, fotografías.</li>
         <li>Finalidad: estudiar tu solicitud, contactarte y prepararte el presupuesto y, si lo aceptas, organizar el trabajo.</li>
+        <li>
+          La solicitud se guarda en un panel privado de gestión, al que solo accede el personal autorizado del negocio con usuario y contraseña, y
+          se nos notifica por correo electrónico.
+        </li>
         <li>Base jurídica: la aplicación de medidas precontractuales a petición tuya (art. 6.1.b RGPD) y tu consentimiento al enviar el formulario (art. 6.1.a RGPD).</li>
         <li>
           Te pedimos que las fotos muestren solo la zona del trabajo, sin personas ni documentos. Si aparecen datos de terceros, debes contar con su
@@ -91,6 +95,11 @@ export default function PoliticaPrivacidad() {
         </li>
         <li>Base jurídica: el interés legítimo en mantener la web segura y en funcionamiento (art. 6.1.f RGPD).</li>
         <li>
+          Estadísticas de visitas: usamos Cloudflare Web Analytics para saber, de forma agregada, cuántas visitas recibe la web, qué páginas se
+          consultan y desde dónde se llega. No usa cookies ni guarda nada en tu navegador y no crea perfiles de los visitantes. Base jurídica: el
+          interés legítimo en conocer el uso de la web para mejorarla (art. 6.1.f RGPD).
+        </li>
+        <li>
           Sobre cookies y almacenamiento en tu navegador, consulta la <Link href="/politica-cookies">política de cookies</Link>.
         </li>
       </ul>
@@ -109,6 +118,11 @@ export default function PoliticaPrivacidad() {
       <ul>
         <li>Alojamiento de la web: <Pendiente>proveedor definitivo (previsto: Vercel Inc.)</Pendiente>.</li>
         <li>Envío de las solicitudes por correo al negocio: <Pendiente>proveedor definitivo (previsto: Resend)</Pendiente>.</li>
+        <li>
+          Almacenamiento de las solicitudes y del panel de gestión: <Pendiente>proveedor definitivo (previsto: Supabase, con los datos alojados en
+          la Unión Europea)</Pendiente>.
+        </li>
+        <li>Estadísticas de visitas: Cloudflare, Inc. (Cloudflare Web Analytics).</li>
         <li>Asistente de inteligencia artificial, si está activo: {proveedorIA.corto}.</li>
         <li>Correo electrónico del negocio: <Pendiente>proveedor del buzón que se cree con el dominio</Pendiente>.</li>
       </ul>

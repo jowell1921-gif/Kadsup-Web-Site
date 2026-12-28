@@ -6,6 +6,8 @@ import { WhatsAppWidget } from '@/components/layout/WhatsAppWidget';
 import { RevelarAlScroll } from '@/components/layout/RevelarAlScroll';
 import { AsistenteIA } from '@/components/layout/AsistenteIA';
 import { BannerCookies } from '@/components/legal/BannerCookies';
+import { SoloSitioPublico } from '@/components/layout/SoloSitioPublico';
+import { EstadisticasCloudflare } from '@/components/layout/EstadisticasCloudflare';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { sitio } from '@/config/sitio';
 import { grafo, nodoNegocio, nodoWeb } from '@/lib/seo/datos-estructurados';
@@ -61,15 +63,21 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
           Saltar al contenido
         </a>
-        <Header />
+        {/* En el panel /admin no se muestran la cabecera ni los elementos de la web pública */}
+        <SoloSitioPublico>
+          <Header />
+        </SoloSitioPublico>
         {/* tabIndex -1: el enlace "Saltar al contenido" lleva el foco del teclado aquí */}
         <main id="contenido" tabIndex={-1} className="flex-1 outline-none">{children}</main>
-        <Footer />
-        <WhatsAppWidget />
-        {/* El asistente solo aparece si hay clave de Mistral o de Gemini (se lee al compilar) */}
-        {proveedor ? <AsistenteIA proveedor={nombresProveedor[proveedor]} /> : null}
-        <RevelarAlScroll />
-        <BannerCookies />
+        <SoloSitioPublico>
+          <Footer />
+          <WhatsAppWidget />
+          {/* El asistente solo aparece si hay un proveedor de IA configurado (se lee al compilar) */}
+          {proveedor ? <AsistenteIA proveedor={nombresProveedor[proveedor]} /> : null}
+          <BannerCookies />
+          <EstadisticasCloudflare />
+          <RevelarAlScroll />
+        </SoloSitioPublico>
       </body>
     </html>
   );

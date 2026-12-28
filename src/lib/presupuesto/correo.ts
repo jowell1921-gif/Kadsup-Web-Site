@@ -27,7 +27,7 @@ function nombreServicio(slug: DatosPresupuesto['servicio']): string {
 }
 
 /** Envía la solicitud al buzón del negocio. Lanza un error si Resend no la acepta. */
-export async function enviarSolicitud(datos: DatosPresupuesto, fotos: FotoAdjunta[]): Promise<void> {
+export async function enviarSolicitud(datos: DatosPresupuesto, fotos: FotoAdjunta[], enlacePanel?: string): Promise<void> {
   const servicio = nombreServicio(datos.servicio);
   const filas: [string, string][] = [
     ['Nombre', datos.nombre],
@@ -37,7 +37,15 @@ export async function enviarSolicitud(datos: DatosPresupuesto, fotos: FotoAdjunt
     ['Código postal', datos.codigoPostal],
   ];
 
-  const texto = [...filas.map(([k, v]) => `${k}: ${v}`), '', 'Descripción:', datos.descripcion, '', `Fotos adjuntas: ${fotos.length}`].join('\n');
+  const texto = [
+    ...filas.map(([k, v]) => `${k}: ${v}`),
+    '',
+    'Descripción:',
+    datos.descripcion,
+    '',
+    `Fotos adjuntas: ${fotos.length}`,
+    ...(enlacePanel ? ['', `Ver en el panel: ${enlacePanel}`] : []),
+  ].join('\n');
   const html = `
     <h2 style="font-family:sans-serif;color:#072747">Nueva solicitud de presupuesto</h2>
     <table style="font-family:sans-serif;font-size:15px;border-collapse:collapse">
@@ -45,7 +53,8 @@ export async function enviarSolicitud(datos: DatosPresupuesto, fotos: FotoAdjunt
     </table>
     <p style="font-family:sans-serif;font-size:15px;color:#4A5A6E;margin-top:16px">Descripción</p>
     <p style="font-family:sans-serif;font-size:15px;white-space:pre-wrap">${escapar(datos.descripcion)}</p>
-    <p style="font-family:sans-serif;font-size:13px;color:#4A5A6E">Fotos adjuntas: ${fotos.length}</p>`;
+    <p style="font-family:sans-serif;font-size:13px;color:#4A5A6E">Fotos adjuntas: ${fotos.length}</p>
+    ${enlacePanel ? `<p style="font-family:sans-serif;font-size:15px"><a href="${escapar(enlacePanel)}" style="color:#275A86">Ver la solicitud en el panel</a></p>` : ''}`;
 
   const respuesta = await fetch('https://api.resend.com/emails', {
     method: 'POST',

@@ -45,13 +45,20 @@ export const categoriasCookies: DefinicionCategoria[] = [
         duracion: `${MESES_VALIDEZ} meses`,
         tipo: 'Almacenamiento local',
       },
+      {
+        nombre: 'sb-…-auth-token',
+        titular: 'Kadsup (propia, mediante Supabase)',
+        finalidad: 'Mantener abierta la sesión del panel privado de gestión. Solo se crea al personal del negocio que inicia sesión, nunca a los visitantes.',
+        duracion: 'Hasta cerrar la sesión',
+        tipo: 'Cookie',
+      },
     ],
   },
   {
     id: 'analitica',
     nombre: 'Analítica',
     descripcion:
-      'Nos ayudarían a saber cuántas personas visitan la web y qué páginas consultan, de forma agregada. Ahora mismo la web no usa ninguna herramienta de analítica: si la activamos, solo se cargará con tu permiso.',
+      'Herramientas de analítica que usen cookies. Ahora mismo la web no usa ninguna: las visitas se cuentan con Cloudflare Web Analytics, que no usa cookies. Si algún día añadimos una que las use, solo se cargará con tu permiso.',
     obligatoria: false,
     // PENDIENTE: declarar aquí la herramienta (nombre de sus cookies, titular y duración) cuando se elija
     elementos: [],

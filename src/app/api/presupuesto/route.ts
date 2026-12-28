@@ -3,6 +3,9 @@ import { esquemaPresupuesto, FOTOS, SEGUNDOS_MINIMOS, type RespuestaPresupuesto 
 import { enviarSolicitud, envioConfigurado, type FotoAdjunta } from '@/lib/presupuesto/correo';
 import { crearLimitador } from '@/lib/limite-peticiones';
 import { ipDe, origenPermitido } from '@/lib/peticion';
+import { almacenConfigurado } from '@/lib/supabase/configuracion';
+import { guardarSolicitud } from '@/lib/solicitudes/guardar';
+import { urlAbsoluta } from '@/config/sitio';
 
 // Por IP: 3 solicitudes cada 10 minutos y 10 al día
 const comprobarLimite = crearLimitador([
@@ -27,7 +30,10 @@ function tipoReal(bytes: Uint8Array): (typeof FOTOS.tipos)[number] | null {
 const EXTENSION = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as const;
 
 export async function POST(request: NextRequest) {
-  if (!envioConfigurado()) {
+  // Hace falta al menos un destino real: el panel (Supabase) o el aviso por correo (Resend)
+  const guardar = almacenConfigurado();
+  const avisar = envioConfigurado();
+  if (!guardar && !avisar) {
     return responder({ ok: false, error: 'El formulario todavía no está activo. Llámanos para pedir tu presupuesto.' }, 503);
   }
   if (!origenPermitido(request)) return responder({ ok: false, error: 'Petición no permitida.' }, 403);
@@ -94,11 +100,27 @@ export async function POST(request: NextRequest) {
     fotos.push({ nombre: `foto-${i + 1}.${EXTENSION[tipo]}`, contenido });
   }
 
-  try {
-    await enviarSolicitud(validacion.data, fotos);
-    return responder({ ok: true });
-  } catch (e) {
-    console.error('[presupuesto] Error al enviar el correo:', e instanceof Error ? e.message : e);
-    return responder({ ok: false, error: 'No hemos podido enviar la solicitud ahora mismo. Inténtalo más tarde o llámanos.' }, 502);
+  // 1) Guardar en el panel. 2) Avisar por correo (con enlace al panel si se ha guardado).
+  // Solo se responde "enviada" si al menos uno de los dos ha funcionado de verdad.
+  let id: string | null = null;
+  if (guardar) {
+    try {
+      id = await guardarSolicitud(validacion.data, fotos);
+    } catch (e) {
+      console.error('[presupuesto] Error al guardar en Supabase:', e instanceof Error ? e.message : e);
+    }
   }
+
+  let avisada = false;
+  if (avisar) {
+    try {
+      await enviarSolicitud(validacion.data, fotos, id ? urlAbsoluta(`/admin/solicitudes/${id}`) : undefined);
+      avisada = true;
+    } catch (e) {
+      console.error('[presupuesto] Error al enviar el correo:', e instanceof Error ? e.message : e);
+    }
+  }
+
+  if (id || avisada) return responder({ ok: true });
+  return responder({ ok: false, error: 'No hemos podido enviar la solicitud ahora mismo. Inténtalo más tarde o llámanos.' }, 502);
 }

@@ -28,6 +28,10 @@ export default function PoliticaCookies() {
         usa cookies de analítica, de publicidad ni de redes sociales. Las fuentes tipográficas se sirven desde la propia web, sin conexiones a
         terceros.
       </p>
+      <p>
+        Para contar las visitas usamos Cloudflare Web Analytics, que <strong>no usa cookies</strong> ni guarda nada en tu navegador: por eso no
+        necesita tu consentimiento. Más detalles en la <Link href="/politica-privacidad">política de privacidad</Link>.
+      </p>
 
       <div className="mt-5 overflow-x-auto rounded-xl ring-1 ring-linea">
         <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
@@ -94,7 +98,7 @@ export default function PoliticaCookies() {
         escríbenos a <DatoTitular valor={negocio.legal.correo} descripcion="correo de contacto" />.
       </p>
       {/* Si se añade analítica: declararla en src/config/cookies.ts (sale sola en esta tabla) y subir VERSION_CONSENTIMIENTO */}
-      <Revisar>incluir la herramienta de analítica en esta política si se decide usar una.</Revisar>
+      <Revisar>que la medición de visitas sin cookies (Cloudflare Web Analytics) no requiere consentimiento según el criterio vigente de la AEPD.</Revisar>
     </PaginaLegal>
   );
 }
