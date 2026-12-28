@@ -3,17 +3,17 @@
 /**
  * Carrusel de fotos de trabajos para los marcos de cabecera (arco, lámina y azulejo).
  * - Pasa solo de derecha a izquierda cada pocos segundos, con flechas a cada lado.
- * - Se para al pasar el ratón o el foco por encima, cuando no está en pantalla, con la pestaña
- *   oculta y con el botón de pausa (obligatorio para contenido que se mueve solo, WCAG 2.2.2).
+ * - Bucle continuo cada 2 segundos, sin pausa (decisión del cliente). Solo deja de avanzar mientras no está
+ *   en pantalla o la pestaña está oculta, para no gastar datos en fotos que nadie ve.
  * - Con "reducir movimiento" no avanza solo y cambia de foto sin animación.
  * - Solo carga la foto visible y la siguiente; el resto se pide al llegar a ellas.
  */
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import type { FotoCarrusel } from '@/lib/carrusel';
 
-const INTERVALO_MS = 5000;
+const INTERVALO_MS = 2000;
 
 interface Props {
   fotos: FotoCarrusel[];
@@ -64,8 +64,6 @@ export function CarruselFotos({ fotos, sizes, className = '', prioridad = false,
   const [actual, setActual] = useState(0);
   const [saliente, setSaliente] = useState<{ indice: number; sentido: Sentido } | null>(null);
   const [movido, setMovido] = useState(false);
-  const [pausado, setPausado] = useState(false);
-  const [encima, setEncima] = useState(false);
   const [visible, setVisible] = useState(true);
   const [anuncio, setAnuncio] = useState('');
   const raiz = useRef<HTMLDivElement>(null);
@@ -90,7 +88,7 @@ export function CarruselFotos({ fotos, sizes, className = '', prioridad = false,
   }, []);
 
   // Avance automático (se reinicia tras cada cambio para dar a cada foto su tiempo)
-  const activo = total > 1 && !pausado && !encima && visible;
+  const activo = total > 1 && visible;
   useEffect(() => {
     if (!activo || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const temporizador = window.setInterval(() => {
@@ -126,12 +124,6 @@ export function CarruselFotos({ fotos, sizes, className = '', prioridad = false,
       aria-label={etiqueta}
       data-movido={movido ? '' : undefined}
       className={`relative overflow-hidden bg-niebla ${className}`}
-      onMouseEnter={() => setEncima(true)}
-      onMouseLeave={() => setEncima(false)}
-      onFocus={() => setEncima(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setEncima(false);
-      }}
       onTouchStart={alTocar}
       onTouchEnd={alSoltar}
     >
@@ -151,15 +143,6 @@ export function CarruselFotos({ fotos, sizes, className = '', prioridad = false,
           </button>
           <button type="button" onClick={() => ir(1, true)} aria-label="Foto siguiente" className={`${claseBoton} absolute right-3 z-10 ${posicionFlechas}`}>
             <ChevronRight className="size-6" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setPausado((p) => !p)}
-            aria-label={pausado ? 'Reanudar el paso automático de fotos' : 'Pausar el paso automático de fotos'}
-            aria-pressed={pausado}
-            className={`absolute z-10 grid size-9 place-items-center rounded-full bg-noche/70 text-white transition-colors hover:bg-noche focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white ${controlesAbajo ? 'top-3 right-3' : 'right-4 bottom-4'}`}
-          >
-            {pausado ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
           </button>
           <p className="sr-only" aria-live="polite">{anuncio}</p>
         </>

@@ -483,10 +483,10 @@
 
 /* Carrusel de cabecera (CarruselFotos.tsx): la foto nueva entra por un lado y la anterior sale por el otro */
 @media (prefers-reduced-motion: no-preference) {
-  .diapo-entrar-der { animation: diapo-entrar-der 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
-  .diapo-entrar-izq { animation: diapo-entrar-izq 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
-  .diapo-salir-izq { animation: diapo-salir-izq 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
-  .diapo-salir-der { animation: diapo-salir-der 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .diapo-entrar-der { animation: diapo-entrar-der 0.6s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .diapo-entrar-izq { animation: diapo-entrar-izq 0.6s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .diapo-salir-izq { animation: diapo-salir-izq 0.6s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .diapo-salir-der { animation: diapo-salir-der 0.6s cubic-bezier(0.65, 0, 0.35, 1) both; }
 }
 @keyframes diapo-entrar-der { from { transform: translateX(100%); } to { transform: translateX(0); } }
 @keyframes diapo-entrar-izq { from { transform: translateX(-100%); } to { transform: translateX(0); } }
