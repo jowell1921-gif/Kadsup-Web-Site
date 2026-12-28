@@ -389,6 +389,7 @@ export const servicios: Servicio[] = [
     categoria: 'montaje-decoracion',
     diseno: 'azulejo',
     imagen: { ...t.iluminacion[0], alt: 'Habitación juvenil con litera y estanterías montadas' },
+    fotoPortada: { ...t.fregaderosLavabos[3], alt: 'Mueble de baño de madera con lavabo de sobre encimera' },
     galeria: [
       { ...t.fregaderosLavabos[0], alt: 'Mueble de baño con cajones y lavabo de piedra' },
       { ...t.fregaderosLavabos[3], alt: 'Mueble de baño de madera con lavabo de sobre encimera' },
@@ -436,6 +437,7 @@ export const servicios: Servicio[] = [
     categoria: 'montaje-decoracion',
     diseno: 'arco',
     imagen: { ...t.televisores[3], alt: 'Espejos decorativos colgados en la pared de un salón' },
+    fotoPortada: { ...t.televisores[0], alt: 'Salón con cortina en la ventana y pared de listones' },
     galeria: [
       { ...t.televisores[0], alt: 'Salón con cortina en la ventana y pared de listones' },
       { ...t.iluminacion[0], alt: 'Habitación con un rótulo luminoso y elementos decorativos en la pared' },
@@ -481,6 +483,8 @@ export const servicios: Servicio[] = [
     categoria: 'montaje-decoracion',
     diseno: 'lamina',
     imagen: t.iluminacion[0],
+    // Única foto de iluminación: en la portada se encuadra solo el techo para que no se vea igual que la de manitas
+    fotoPortada: { ...t.iluminacion[0], alt: 'Tiras de luz LED instaladas en el techo', encuadre: '50% 4%' },
     galeria: [
       { ...t.iluminacion[0], alt: 'Detalle de las tiras de luz LED del techo', encuadre: '50% 8%' },
       { ...t.iluminacion[0], alt: 'Luces LED de pared junto a un rótulo luminoso', encuadre: '85% 35%' },
