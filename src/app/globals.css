@@ -32,7 +32,8 @@
     html {
       scroll-behavior: auto;
     }
-    *,
+    /* Excepto el deslizamiento del carrusel de cabecera (decisión del responsable del proyecto) */
+    *:not([class*="diapo-"]),
     *::before,
     *::after {
       transition-duration: 0.01ms !important;
@@ -481,8 +482,9 @@
   display: none;
 }
 
-/* Carrusel de cabecera (CarruselFotos.tsx): la foto nueva entra por un lado y la anterior sale por el otro */
-@media (prefers-reduced-motion: no-preference) {
+/* Carrusel de cabecera (CarruselFotos.tsx): la foto nueva entra por un lado y la anterior sale por el otro.
+   Se mueve también con «reducir movimiento» activado: decisión del responsable del proyecto (2026-12-28). */
+@layer components {
   .diapo-entrar-der { animation: diapo-entrar-der 0.6s cubic-bezier(0.65, 0, 0.35, 1) both; }
   .diapo-entrar-izq { animation: diapo-entrar-izq 0.6s cubic-bezier(0.65, 0, 0.35, 1) both; }
   .diapo-salir-izq { animation: diapo-salir-izq 0.6s cubic-bezier(0.65, 0, 0.35, 1) both; }

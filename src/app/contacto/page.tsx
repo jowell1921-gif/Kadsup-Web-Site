@@ -42,7 +42,14 @@ export default function Contacto() {
               <BotonWhatsApp variante="secundario" className="mt-2 !px-4 !py-2.5">Escribir</BotonWhatsApp>
             </Canal>
             <Canal icono={<AtSign className="size-5" />} titulo="Instagram">
-              {negocio.instagram.usuario} <span className="block text-sm">(enlace pendiente de verificar)</span>
+              {negocio.instagram.url ? (
+                <a href={negocio.instagram.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-kadsup hover:underline">
+                  {negocio.instagram.usuario}
+                  <span className="sr-only"> (se abre Instagram en otra pestaña)</span>
+                </a>
+              ) : (
+                negocio.instagram.usuario
+              )}
             </Canal>
             <Canal icono={<MapPin className="size-5" />} titulo="Zona de trabajo">
               {negocio.zona}. Vamos a tu domicilio.

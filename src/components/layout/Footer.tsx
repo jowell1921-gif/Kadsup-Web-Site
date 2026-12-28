@@ -24,8 +24,14 @@ export function Footer() {
             <Link href={negocio.telefono.enlace} className="hover:text-white hover:underline">Llamar al {negocio.telefono.visible}</Link>
             <Link href="/solicitar-presupuesto" className="hover:text-white hover:underline">Solicitar presupuesto</Link>
             <Link href="/contacto" className="hover:text-white hover:underline">Contacto</Link>
-            {/* El enlace de Instagram se activará cuando se verifique el perfil */}
-            <span>Instagram: {negocio.instagram.usuario} (enlace pendiente de verificar)</span>
+            {negocio.instagram.url ? (
+              <a href={negocio.instagram.url} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                Instagram: {negocio.instagram.usuario}
+                <span className="sr-only"> (se abre en otra pestaña)</span>
+              </a>
+            ) : (
+              <span>Instagram: {negocio.instagram.usuario}</span>
+            )}
           </p>
         </div>
         <nav aria-label="Servicios">

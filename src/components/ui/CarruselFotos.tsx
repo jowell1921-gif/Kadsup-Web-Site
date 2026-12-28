@@ -5,7 +5,6 @@
  * - Pasa solo de derecha a izquierda cada pocos segundos, con flechas a cada lado.
  * - Bucle continuo cada 2 segundos, sin pausa (decisión del cliente). Solo deja de avanzar mientras no está
  *   en pantalla o la pestaña está oculta, para no gastar datos en fotos que nadie ve.
- * - Con "reducir movimiento" no avanza solo y cambia de foto sin animación.
  * - Solo carga la foto visible y la siguiente; el resto se pide al llegar a ellas.
  */
 import Image from 'next/image';
@@ -70,9 +69,8 @@ export function CarruselFotos({ fotos, sizes, className = '', prioridad = false,
   const toque = useRef<number | null>(null);
 
   function ir(sentido: Sentido, porUsuario: boolean) {
-    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const nueva = (actual + sentido + total) % total;
-    setSaliente(reducido ? null : { indice: actual, sentido });
+    setSaliente({ indice: actual, sentido });
     setActual(nueva);
     setMovido(true);
     if (porUsuario) setAnuncio(`Foto ${nueva + 1} de ${total}: ${fotos[nueva].alt}`);
@@ -90,7 +88,7 @@ export function CarruselFotos({ fotos, sizes, className = '', prioridad = false,
   // Avance automático (se reinicia tras cada cambio para dar a cada foto su tiempo)
   const activo = total > 1 && visible;
   useEffect(() => {
-    if (!activo || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!activo) return;
     const temporizador = window.setInterval(() => {
       if (!document.hidden) ir(1, false);
     }, INTERVALO_MS);

@@ -18,9 +18,9 @@ export const negocio = {
     numero: '34640837806' as string | null,
   },
   instagram: {
-    usuario: 'KADSUP',
-    // El enlace definitivo del perfil debe verificarse antes de publicar
-    url: null as string | null,
+    usuario: '@kadsup',
+    // Perfil confirmado por el responsable del proyecto el 2026-12-28
+    url: 'https://www.instagram.com/kadsup/' as string | null,
   },
   // Perfil de Empresa en Google (Google Maps). Es donde las reseñas ayudan al posicionamiento local.
   // Mientras valgan null, la sección de reseñas no muestra los botones que llevan a Google.
