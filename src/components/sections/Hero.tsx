@@ -7,6 +7,7 @@ import { Contenedor } from '@/components/ui/Seccion';
 import { negocio } from '@/config/negocio';
 import { Phone } from 'lucide-react';
 import { RedesSociales } from '@/components/ui/RedesSociales';
+import { NivelCompromiso } from '@/components/ui/NivelCompromiso';
 
 /** Placa de calle madrileña con el titular + foto en arco. */
 export function Hero() {
@@ -24,16 +25,9 @@ export function Hero() {
             <p className="mt-4 max-w-[28em] text-[17px] text-white/85">
               Instalaciones, montajes y reparaciones profesionales. Soluciones para tu hogar en Madrid, con presupuesto sin compromiso.
             </p>
-            {/* Lema sobre un nivel de burbuja: llega torcido, se endereza y la burbuja se centra */}
+            {/* Lema sobre un nivel de burbuja: llega torcido, se endereza y la burbuja se centra; con el cursor encima lo repite */}
             <div className="mt-6">
-              <p className="nivel">
-                <span className="nivel-tapa" aria-hidden="true" />
-                <span className="nivel-texto">Tu necesidad es nuestro compromiso</span>
-                <span className="nivel-vial" aria-hidden="true">
-                  <span className="nivel-burbuja" />
-                </span>
-                <span className="nivel-tapa" aria-hidden="true" />
-              </p>
+              <NivelCompromiso texto="Tu necesidad es nuestro compromiso" />
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Boton href="/solicitar-presupuesto" variante="claro">Solicitar presupuesto</Boton>
