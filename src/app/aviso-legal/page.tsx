@@ -27,7 +27,7 @@ export default function AvisoLegal() {
         <li>NIF: <DatoTitular valor={legal.nif} descripcion="NIF o CIF" /></li>
         <li>Domicilio: <DatoTitular valor={legal.domicilio} descripcion="domicilio a efectos de notificaciones" /></li>
         <li>Correo electrónico: <DatoTitular valor={legal.correo} descripcion="correo de contacto" /></li>
-        <li>Teléfono: <a href={negocio.telefono.enlace}>{negocio.telefono.visible}</a></li>
+        <li>Teléfono: <a href={negocio.telefono.enlace}>+34 {negocio.telefono.visible}</a></li>
         <li>Actividad: {negocio.actividad.toLowerCase()} en {negocio.zona}.</li>
         {legal.registro !== null && (
           <li>Datos registrales: <DatoTitular valor={legal.registro} descripcion="inscripción en el Registro Mercantil (solo si es una sociedad)" /></li>

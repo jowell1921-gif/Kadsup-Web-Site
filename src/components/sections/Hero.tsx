@@ -5,6 +5,8 @@ import { Boton } from '@/components/ui/Boton';
 import { BotonWhatsApp } from '@/components/ui/BotonWhatsApp';
 import { Contenedor } from '@/components/ui/Seccion';
 import { negocio } from '@/config/negocio';
+import { Phone } from 'lucide-react';
+import { RedesSociales } from '@/components/ui/RedesSociales';
 
 /** Placa de calle madrileña con el titular + foto en arco. */
 export function Hero() {
@@ -18,12 +20,35 @@ export function Hero() {
             <h1 id="hero-titulo" className="font-serif text-[clamp(44px,5.6vw,80px)] leading-[1.02] tracking-[-0.015em]">
               Tu hogar en buenas manos.
             </h1>
-            <p className="mt-6 mb-9 max-w-[26em] text-[19px] text-white/85">
+            <p className="mt-6 max-w-[26em] text-[19px] text-white/85">
               Instalaciones, montajes y reparaciones profesionales. Soluciones para tu hogar en Madrid, con presupuesto sin compromiso.
             </p>
-            <div className="flex flex-wrap gap-3">
+            {/* Lema en un sello de cerámica blanca que se estampa sobre la placa al cargar */}
+            <div className="mt-8">
+              <p className="sello-compromiso">Tu necesidad es nuestro compromiso</p>
+            </div>
+            <div className="mt-9 flex flex-wrap gap-3">
               <Boton href="/solicitar-presupuesto" variante="claro">Solicitar presupuesto</Boton>
               <BotonWhatsApp variante="contorno-claro">Contactar por WhatsApp</BotonWhatsApp>
+            </div>
+            <div className="mt-9 border-t border-white/25 pt-6">
+              <p className="text-[15px] font-semibold text-niebla">Búscanos en nuestras redes sociales</p>
+              <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <ul className="flex gap-2.5" aria-label="Redes sociales">
+                  <RedesSociales
+                    claseEnlace="grid size-11 place-items-center rounded-full bg-white/10 ring-1 ring-white/30 transition-colors hover:bg-white hover:text-kadsup"
+                    claseIcono="size-5"
+                  />
+                </ul>
+                <a
+                  href={negocio.telefono.enlace}
+                  aria-label={`Llamar al ${negocio.telefono.visible}`}
+                  className="inline-flex items-center gap-2.5 text-[22px] font-semibold tracking-wide hover:underline hover:underline-offset-4"
+                >
+                  <Phone className="size-5" aria-hidden="true" />
+                  {negocio.telefono.visible}
+                </a>
+              </div>
             </div>
           </div>
         </div>

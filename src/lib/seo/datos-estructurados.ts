@@ -38,7 +38,8 @@ export function nodoNegocio(): Nodo {
     knowsLanguage: 'es',
   };
   if (negocio.legal.titular !== PENDIENTE) nodo.legalName = negocio.legal.titular;
-  if (negocio.instagram.url) nodo.sameAs = [negocio.instagram.url];
+  const perfiles = [negocio.instagram.url, negocio.facebook.url, negocio.tiktok.url, negocio.wallapop.url].filter((u): u is string => Boolean(u));
+  if (perfiles.length) nodo.sameAs = perfiles;
   return nodo;
 }
 

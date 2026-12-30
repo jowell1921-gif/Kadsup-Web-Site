@@ -22,6 +22,11 @@ export const negocio = {
     // Perfil confirmado por el responsable del proyecto el 2026-12-28
     url: 'https://www.instagram.com/kadsup/' as string | null,
   },
+  // Otras redes, facilitadas por el responsable del proyecto el 2026-12-30.
+  // Con url en null, el icono no se muestra (no hay botones que no lleven a ningún sitio).
+  facebook: { url: 'https://www.facebook.com/tony.galgo' as string | null },
+  tiktok: { usuario: '@dakunp', url: 'https://www.tiktok.com/@dakunp' as string | null },
+  wallapop: { url: null as string | null },
   // Perfil de Empresa en Google (Google Maps). Es donde las reseñas ayudan al posicionamiento local.
   // Mientras valgan null, la sección de reseñas no muestra los botones que llevan a Google.
   google: {
@@ -36,16 +41,16 @@ export const negocio = {
   // las páginas legales los muestran resaltados como pendientes.
   legal: {
     /** Nombre y apellidos (autónomo) o razón social (sociedad). */
-    titular: PENDIENTE as string,
+    titular: 'Eugenio Antonio Munez Merlo' as string,
     /** NIF o CIF. */
-    nif: PENDIENTE as string,
+    nif: '53717342Z' as string,
     /** Domicilio a efectos de notificaciones. */
-    domicilio: PENDIENTE as string,
+    domicilio: 'C. de la Duquesa de Parcent, 6, Latina, 28047 Madrid' as string,
     /** Correo de contacto y para ejercer los derechos de protección de datos. */
     correo: PENDIENTE as string,
     /** Solo sociedades: datos de inscripción en el Registro Mercantil. Dejar en null si es autónomo. */
-    registro: PENDIENTE as string | null,
+    registro: null as string | null,
     /** Dominio de la web, cuando esté contratado. */
-    dominio: PENDIENTE as string,
+    dominio: 'www.kadsup.es' as string,
   },
 } as const;

@@ -14,6 +14,7 @@ import tvHuecoPared from '@/assets/images/trabajos/televisores/tv-hueco-pared.jp
 import tvParedBlanca from '@/assets/images/trabajos/televisores/tv-pared-blanca.jpeg';
 import tvGranFormato from '@/assets/images/trabajos/televisores/tv-gran-formato.jpeg';
 import tvSalonEncendida from '@/assets/images/trabajos/televisores/tv-salon-encendida.jpeg';
+import tvParedComedor from '@/assets/images/trabajos/televisores/tv-pared-comedor.jpeg';
 import tvSoporteTechoLadrillo from '@/assets/images/trabajos/televisores/tv-soporte-techo-ladrillo.jpeg';
 import tvSalonEspejos from '@/assets/images/trabajos/televisores/tv-salon-espejos.jpeg';
 import tvParedLateral from '@/assets/images/trabajos/televisores/tv-pared-lateral.jpeg';
@@ -57,6 +58,7 @@ import campanaBlancaParedPiedra from '@/assets/images/trabajos/campanas/campana-
 import placaRecienEncastrada from '@/assets/images/trabajos/placas/placa-recien-encastrada.jpeg';
 import vitroceramicaEncendida from '@/assets/images/trabajos/placas/vitroceramica-encendida.jpeg';
 import placaInduccionMadera from '@/assets/images/trabajos/placas/placa-induccion-madera.jpeg';
+import vitroceramicaHorno from '@/assets/images/trabajos/placas/vitroceramica-horno-encastrados.jpeg';
 // Fregaderos y lavabos
 import fregaderoNegroGrifo from '@/assets/images/trabajos/fregaderos-lavabos/fregadero-negro-grifo.jpeg';
 import lavaboMuebleMadera from '@/assets/images/trabajos/fregaderos-lavabos/lavabo-mueble-madera.jpeg';
@@ -84,6 +86,7 @@ export const trabajos = {
     { src: tvParedRevestida, alt: 'Televisor encendido en una pared revestida de madera' },
     { src: tvParedGotele, alt: 'Televisor fijado a una pared de gotelé' },
     { src: tvGranFormato, alt: 'Televisor de gran formato instalado en la pared de un local' },
+    { src: tvParedComedor, alt: 'Televisor de gran tamaño colgado en la pared de un comedor' },
     { src: tvSalonEncendida, alt: 'Televisor encendido colgado en la pared de un salón' },
   ],
   termos: [
@@ -120,6 +123,7 @@ export const trabajos = {
     { src: vitroceramicaEncendida, alt: 'Placa vitrocerámica encendida, encastrada en una encimera de madera' },
     { src: placaInduccionMadera, alt: 'Placa de inducción encastrada en una encimera de madera' },
     { src: placaRecienEncastrada, alt: 'Placa recién encastrada en la encimera, todavía con sus etiquetas' },
+    { src: vitroceramicaHorno, alt: 'Vitrocerámica y horno encastrados en una cocina con encimera de granito' },
   ],
   fregaderosLavabos: [
     { src: lavaboPiedraGrifoAlto, alt: 'Lavabo de piedra con grifo alto sobre un mueble de baño' },
