@@ -38,7 +38,8 @@ export function Hero() {
               <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <ul className="flex gap-2.5" aria-label="Redes sociales">
                   <RedesSociales
-                    claseEnlace="grid size-11 place-items-center rounded-full bg-white/10 ring-1 ring-white/30 transition-colors hover:bg-white hover:text-kadsup"
+                    colorMarca
+                    claseEnlace="grid size-11 place-items-center rounded-full text-white ring-2 ring-white/80 transition-transform hover:-translate-y-0.5 hover:ring-white"
                     claseIcono="size-5"
                   />
                 </ul>

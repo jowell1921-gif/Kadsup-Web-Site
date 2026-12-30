@@ -1,7 +1,7 @@
 /**
  * Redes sociales del negocio en el orden pedido: Instagram, Wallapop, Facebook y TikTok.
  * Una red sin enlace (url en null en src/config/negocio.ts) no se muestra.
- * Los logotipos se dibujan en un solo color, como el resto de iconos de la web.
+ * Los logotipos se dibujan en un solo color; con colorMarca, cada uno va sobre el color de su red.
  */
 import type { ReactNode } from 'react';
 import { negocio } from '@/config/negocio';
@@ -40,17 +40,28 @@ interface Red {
   nombre: string;
   url: string | null;
   icono: (className: string) => ReactNode;
+  /** Fondo con el color de la marca (se usa en la portada). */
+  fondo: string;
 }
 
 const redes: Red[] = [
-  { clave: 'instagram', nombre: 'Instagram', url: negocio.instagram.url, icono: (c) => <IconoInstagram className={c} /> },
-  { clave: 'wallapop', nombre: 'Wallapop', url: negocio.wallapop.url, icono: (c) => <IconoWallapop className={c} /> },
-  { clave: 'facebook', nombre: 'Facebook', url: negocio.facebook.url, icono: (c) => <IconoFacebook className={c} /> },
-  { clave: 'tiktok', nombre: 'TikTok', url: negocio.tiktok.url, icono: (c) => <IconoTikTok className={c} /> },
+  { clave: 'instagram', nombre: 'Instagram', url: negocio.instagram.url, icono: (c) => <IconoInstagram className={c} />,
+    fondo: 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)' },
+  { clave: 'wallapop', nombre: 'Wallapop', url: negocio.wallapop.url, icono: (c) => <IconoWallapop className={c} />, fondo: '#13c1ac' },
+  { clave: 'facebook', nombre: 'Facebook', url: negocio.facebook.url, icono: (c) => <IconoFacebook className={c} />, fondo: '#1877f2' },
+  { clave: 'tiktok', nombre: 'TikTok', url: negocio.tiktok.url, icono: (c) => <IconoTikTok className={c} />, fondo: '#000000' },
 ];
 
 /** Devuelve las redes como elementos <li>: quien lo usa pone la lista alrededor. */
-export function RedesSociales({ claseEnlace, claseIcono }: { claseEnlace: string; claseIcono: string }) {
+export function RedesSociales({
+  claseEnlace,
+  claseIcono,
+  colorMarca = false,
+}: {
+  claseEnlace: string;
+  claseIcono: string;
+  colorMarca?: boolean;
+}) {
   return (
     <>
       {redes
@@ -64,8 +75,18 @@ export function RedesSociales({ claseEnlace, claseIcono }: { claseEnlace: string
               aria-label={`${r.nombre} de ${negocio.nombre} (se abre en otra pestaña)`}
               title={r.nombre}
               className={claseEnlace}
+              style={colorMarca ? { background: r.fondo } : undefined}
             >
-              {r.icono(claseIcono)}
+              {r.clave === 'tiktok' && colorMarca ? (
+                // Logotipo de TikTok con sus dos sombras de color (cian y rosa) sobre negro
+                <span className="relative">
+                  <span className="absolute -top-px -left-px text-[#25f4ee]">{r.icono(claseIcono)}</span>
+                  <span className="absolute top-px left-px text-[#fe2c55]">{r.icono(claseIcono)}</span>
+                  <span className="relative text-white">{r.icono(claseIcono)}</span>
+                </span>
+              ) : (
+                r.icono(claseIcono)
+              )}
             </a>
           </li>
         ))}
