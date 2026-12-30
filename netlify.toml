@@ -1,0 +1,13 @@
+# Publicación en Netlify. Netlify detecta Next.js y aplica su adaptador oficial (OpenNext) automáticamente:
+# las páginas, las rutas /api, el proxy y la optimización de imágenes (Netlify Image CDN) funcionan sin más configuración.
+# Las claves no van aquí: se ponen en Netlify → Site configuration → Environment variables.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 necesita Node 20.9 o superior
+  NODE_VERSION = "22"
+
+# La función programada de limpieza está en netlify/functions/limpieza-diaria.mts
