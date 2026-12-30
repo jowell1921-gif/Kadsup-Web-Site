@@ -47,7 +47,7 @@ export const negocio = {
     /** Domicilio a efectos de notificaciones. */
     domicilio: 'C. de la Duquesa de Parcent, 6, Latina, 28047 Madrid' as string,
     /** Correo de contacto y para ejercer los derechos de protección de datos. */
-    correo: PENDIENTE as string,
+    correo: 'informacion@kadsup.es' as string,
     /** Solo sociedades: datos de inscripción en el Registro Mercantil. Dejar en null si es autónomo. */
     registro: null as string | null,
     /** Dominio de la web, cuando esté contratado. */

@@ -281,24 +281,65 @@
   .entrada > :nth-child(5) { animation-delay: 0.32s; }
   .entrada > :nth-child(6) { animation-delay: 0.4s; }
 
-  /* Portada: lema "Tu necesidad es nuestro compromiso" como un sello de cerámica blanca,
-     ligeramente girado, que se estampa sobre la placa azul después de la entrada */
-  .sello-compromiso {
-    display: inline-block;
-    padding: 0.5em 0.95em 0.55em;
-    border-radius: 8px;
-    background: var(--color-cal);
+  /* Portada: lema "Tu necesidad es nuestro compromiso" sobre un nivel de burbuja, con tapas oscuras
+     en los extremos, regla en el borde inferior y vial con burbuja. Al cargar se endereza una vez. */
+  .nivel {
+    display: inline-flex;
+    max-width: 100%;
+    border-radius: 9px;
+    overflow: hidden;
     color: var(--color-kadsup);
-    font-family: var(--font-serif);
-    font-size: clamp(21px, 2.05vw, 27px);
-    text-wrap: balance;
-    line-height: 1.15;
-    border: 2px solid var(--color-kadsup);
-    outline: 2px solid var(--color-cal);
+    background:
+      repeating-linear-gradient(90deg, rgb(39 90 134 / 0.5) 0 1.5px, transparent 1.5px 9px) bottom / 100% 6px no-repeat,
+      var(--color-cal);
     box-shadow: 0 3px 0 rgb(7 39 71 / 0.45);
-    transform: rotate(-2deg);
-    transform-origin: 30% 50%;
-    animation: estampar 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 0.6s both;
+    animation: nivelar 0.9s cubic-bezier(0.3, 1.2, 0.5, 1) 0.6s both;
+  }
+  .nivel-tapa {
+    flex: none;
+    width: 13px;
+    background: var(--color-noche);
+  }
+  .nivel-texto {
+    align-self: center;
+    padding: 0.4em 0.75em 0.6em;
+    font-family: var(--font-serif);
+    font-size: clamp(19px, 1.85vw, 25px);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .nivel-vial {
+    position: relative;
+    flex: none;
+    align-self: center;
+    width: 56px;
+    height: 22px;
+    margin: 0 12px 4px 2px;
+    border: 2px solid var(--color-kadsup);
+    border-radius: 11px;
+    background: rgb(72 135 183 / 0.16);
+  }
+  .nivel-vial::before,
+  .nivel-vial::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    width: 1.5px;
+    background: var(--color-kadsup);
+  }
+  .nivel-vial::before { left: calc(50% - 10px); }
+  .nivel-vial::after { left: calc(50% + 8.5px); }
+  .nivel-burbuja {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 15px;
+    height: 11px;
+    margin: -5.5px 0 0 -7.5px;
+    border-radius: 6px;
+    background: var(--color-claro);
+    animation: burbuja 0.9s cubic-bezier(0.3, 1.2, 0.5, 1) 0.6s both;
   }
 
   /* Revelado escalonado con desenfoque (ver RevelarAlScroll.tsx) */
@@ -343,10 +384,15 @@
   78% { transform: translateY(-8px) rotate(1deg); }
   100% { transform: translateY(-8px) rotate(0); }
 }
-@keyframes estampar {
-  from { opacity: 0; transform: rotate(-7deg) scale(1.35); }
-  60% { opacity: 1; }
-  to { opacity: 1; transform: rotate(-2deg) scale(1); }
+@keyframes nivelar {
+  from { opacity: 0; transform: rotate(-5deg) translateY(6px); }
+  45% { opacity: 1; transform: rotate(1.5deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes burbuja {
+  from { transform: translateX(-17px); }
+  45% { transform: translateX(8px); }
+  to { transform: none; }
 }
 @keyframes entrar {
   from { opacity: 0; filter: blur(10px); transform: translateY(18px); }
