@@ -5,7 +5,7 @@ import { Boton } from '@/components/ui/Boton';
 import { BotonWhatsApp } from '@/components/ui/BotonWhatsApp';
 import { Contenedor } from '@/components/ui/Seccion';
 import { negocio } from '@/config/negocio';
-import { Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { RedesSociales } from '@/components/ui/RedesSociales';
 import { NivelCompromiso } from '@/components/ui/NivelCompromiso';
 
@@ -43,6 +43,7 @@ export function Hero() {
                     claseIcono="size-5"
                   />
                 </ul>
+                <div className="flex flex-col gap-1">
                 <a
                   href={negocio.telefono.enlace}
                   aria-label={`Llamar al ${negocio.telefono.visible}`}
@@ -51,6 +52,14 @@ export function Hero() {
                   <Phone className="size-5" aria-hidden="true" />
                   {negocio.telefono.visible}
                 </a>
+                <a
+                  href={`mailto:${negocio.legal.correo}`}
+                  className="inline-flex items-center gap-2.5 text-[16px] font-semibold text-white/90 hover:underline hover:underline-offset-4"
+                >
+                  <Mail className="size-5" aria-hidden="true" />
+                  {negocio.legal.correo}
+                </a>
+                </div>
               </div>
             </div>
           </div>

@@ -1,11 +1,12 @@
 /**
- * Redes sociales del negocio en el orden pedido: Instagram, Wallapop, Facebook y TikTok.
+ * Redes sociales del negocio en el orden pedido: Instagram, Wallapop, Facebook y TikTok, y después WhatsApp.
  * Una red sin enlace (url en null en src/config/negocio.ts) no se muestra.
  * Los logotipos se dibujan en un solo color; con colorMarca, cada uno va sobre el color de su red.
  */
 import type { ReactNode } from 'react';
 import { negocio } from '@/config/negocio';
-import { IconoInstagram } from '@/components/ui/CanalesContacto';
+import { IconoInstagram, IconoWhatsApp } from '@/components/ui/CanalesContacto';
+import { enlaceWhatsApp } from '@/lib/whatsapp';
 
 export function IconoFacebook({ className = '' }: { className?: string }) {
   return (
@@ -47,6 +48,7 @@ const redes: Red[] = [
   { clave: 'wallapop', nombre: 'Wallapop', url: negocio.wallapop.url, icono: (c) => <IconoWallapop className={c} />, fondo: '#13c1ac' },
   { clave: 'facebook', nombre: 'Facebook', url: negocio.facebook.url, icono: (c) => <IconoFacebook className={c} />, fondo: '#1877f2' },
   { clave: 'tiktok', nombre: 'TikTok', url: negocio.tiktok.url, icono: (c) => <IconoTikTok className={c} />, fondo: '#000000' },
+  { clave: 'whatsapp', nombre: 'WhatsApp', url: enlaceWhatsApp(), icono: (c) => <IconoWhatsApp className={c} />, fondo: '#25d366' },
 ];
 
 /** Devuelve las redes como elementos <li>: quien lo usa pone la lista alrededor. */
@@ -69,7 +71,11 @@ export function RedesSociales({
               href={r.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${r.nombre} de ${negocio.nombre} (se abre en otra pestaña)`}
+              aria-label={
+                r.clave === 'whatsapp'
+                  ? 'Escribir por WhatsApp (se abre en otra pestaña)'
+                  : `${r.nombre} de ${negocio.nombre} (se abre en otra pestaña)`
+              }
               title={r.nombre}
               className={claseEnlace}
               style={colorMarca ? { background: r.fondo } : undefined}

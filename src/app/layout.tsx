@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Instrument_Sans, Young_Serif } from 'next/font/google';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { WhatsAppWidget } from '@/components/layout/WhatsAppWidget';
 import { RevelarAlScroll } from '@/components/layout/RevelarAlScroll';
 import { AsistenteIA } from '@/components/layout/AsistenteIA';
 import { BannerCookies } from '@/components/legal/BannerCookies';
@@ -71,7 +70,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="contenido" tabIndex={-1} className="flex-1 outline-none">{children}</main>
         <SoloSitioPublico>
           <Footer />
-          <WhatsAppWidget />
           {/* El asistente solo aparece si hay un proveedor de IA configurado (se lee al compilar) */}
           {proveedor ? <AsistenteIA proveedor={nombresProveedor[proveedor]} /> : null}
           <BannerCookies />
