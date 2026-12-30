@@ -53,7 +53,11 @@ export function Hero() {
                   {negocio.telefono.visible}
                 </a>
                 <a
-                  href={`mailto:${negocio.legal.correo}`}
+                  // Abre directamente un correo nuevo en Gmail con la dirección ya puesta
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(negocio.legal.correo)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Escribir a ${negocio.legal.correo} con Gmail (se abre en otra pestaña)`}
                   className="inline-flex items-center gap-2.5 text-[16px] font-semibold text-white/90 hover:underline hover:underline-offset-4"
                 >
                   <Mail className="size-5" aria-hidden="true" />
