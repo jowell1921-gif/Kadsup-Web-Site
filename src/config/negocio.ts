@@ -26,7 +26,7 @@ export const negocio = {
   // Con url en null, el icono no se muestra (no hay botones que no lleven a ningún sitio).
   facebook: { url: 'https://www.facebook.com/tony.galgo' as string | null },
   tiktok: { usuario: '@dakunp', url: 'https://www.tiktok.com/@dakunp' as string | null },
-  wallapop: { url: null as string | null },
+  wallapop: { url: 'https://es.wallapop.com/user/tonyg-30434491' as string | null },
   // Perfil de Empresa en Google (Google Maps). Es donde las reseñas ayudan al posicionamiento local.
   // Mientras valgan null, la sección de reseñas no muestra los botones que llevan a Google.
   google: {
